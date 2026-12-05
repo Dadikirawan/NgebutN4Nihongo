@@ -3532,6 +3532,88 @@ Object.assign(PATTERN_EXTRA,{
   g(26).patterns[2].examples.push(ex("ちこくするかもしれません。でも、バスで いけば まにあう はずです。","Chikoku suru kamoshiremasen. Demo, basu de ikeba maniau hazu desu.","Saya mungkin terlambat. Tapi kalau naik bus, seharusnya sempat."));
   g(30).patterns[2].examples.push(ex("せんせいは いま けんきゅうしつに いらっしゃいます。わたしが ごあんないします。","Sensei wa ima kenkyuushitsu ni irasshaimasu. Watashi ga go-annai shimasu.","Guru sedang di ruang riset. Saya yang akan mengantar Anda."));
 })();
+/* ===== REVISI TAHAP 5: akurasi arti, contoh, istilah ===== */
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  // 1) Arti & fungsi pola (mean)
+  const M={
+  "1.4":"→ Penjelasan/alasan yang berbentuk negatif atau lampau (～なかったんです, ～たんです)",
+  "2.1":"→ Potensial (bisa/dapat) Kelompok I: akhiran -u jadi -e, tambah る (かく→かける)",
+  "2.2":"→ Potensial Kelompok II: buang る, tambah られる (たべる→たべられる)",
+  "2.3":"→ Potensial Kelompok III: する→できる, くる→こられる",
+  "3.1":"→ Pasif Kelompok I: akhiran -u jadi -a, tambah れる (しかる→しかられる). Pelaku ditandai に",
+  "3.2":"→ Pasif Kelompok II: buang る, tambah られる (ほめる→ほめられる)",
+  "3.3":"→ Pasif Kelompok III: する→される, くる→こられる",
+  "3.4":"→ Pasif merugikan: subjek merasa dirugikan atau terganggu oleh tindakan/kejadian (kata kerja tak-berobjek seperti ふる, なく pun bisa)",
+  "4.1":"→ Kausatif Kelompok I (menyuruh/membuat/membiarkan): akhiran -u jadi -a, tambah せる (のむ→のませる)",
+  "4.2":"→ Kausatif Kelompok II: buang る, tambah させる (たべる→たべさせる)",
+  "4.3":"→ Kausatif Kelompok III: する→させる, くる→こさせる",
+  "4.4":"→ Kausatif izin: membiarkan/membolehkan seseorang melakukan sesuatu (lazim ～させて あげる/くれる), bukan menyuruh",
+  "5.1":"→ Kausatif-pasif Kelompok I (dipaksa/terpaksa): bentuk panjang ～せられる, bentuk singkat ～される",
+  "5.3":"→ Kausatif-pasif Kelompok III: する→させられる, くる→こさせられる",
+  "6.1":"→ Bentuk niat/ajakan Kelompok I: akhiran -u jadi -o, tambah う (いく→いこう) — “ayo/akan”",
+  "6.2":"→ Bentuk niat/ajakan Kelompok II: buang る, tambah よう (たべる→たべよう)",
+  "6.3":"→ Bentuk niat/ajakan Kelompok III: する→しよう, くる→こよう",
+  "7.1":"→ Saya melakukan sesuatu untuk orang lain (kepada atasan bisa terdengar menggurui; lebih aman pakai tawaran ～ましょうか)",
+  "9.1":"→ Sesuatu selesai total/tuntas",
+  "13.3":"→ Khas/pantas sebagai sesuatu (sifat yang menjadi ciri)",
+  "14.1":"→ Karena ～ (alasan yang terdengar objektif dan lembut)",
+  "17.1":"→ Makanya/jadinya (akibat dari kalimat sebelumnya; nada lisan)",
+  "18.1":"→ Syarat ～ば Kelompok I: akhiran -u jadi -e, tambah ば (いく→いけば)",
+  "18.2":"→ Syarat ～ば Kelompok II: buang る, tambah れば (たべる→たべれば). Kelompok III: する→すれば, くる→くれば",
+  "20.3":"→ Hukum alam, kebenaran umum, atau rumus yang berlaku umum"
+  };
+  Object.entries(M).forEach(([k,v])=>{const [c,i]=k.split(".").map(Number);g(c).patterns[i-1].mean=v;});
+  // 2) Perbaikan kalimat mutlak di penjelasan
+  const S=[[7,"HANYA","hanya"],[11,"HANYA","hanya"],[14,"lebih natural selalu diikuti kalimat akibat","biasanya diikuti kalimat akibat"],[18,"yang pasti terjadi kalau syaratnya terpenuhi","yang berlaku umum kalau syaratnya terpenuhi"],[20,"otomatis/pasti","otomatis"],[20,"selalu berupa fakta","biasanya berupa fakta"],[24,"jadwal yang sudah pasti","jadwal yang sudah ditetapkan"],[24,"bedanya murni di tingkat kepastian/formalitas rencana tersebut","bedanya ada pada tingkat kepastian: つもり menyatakan kehendak pembicara, よてい menyatakan jadwal yang sudah ditetapkan (bisa juga untuk orang lain)"],[27,"persis seperti","seperti"],[29,"TIDAK PERNAH dipakai","tidak dipakai"],[29,"kesalahan yang cukup fatal dalam budaya bahasa Jepang formal","kesalahan yang terdengar sangat janggal dalam bahasa Jepang formal"]];
+  S.forEach(([c,a,b])=>{g(c).explanation=g(c).explanation.map(t=>t.split(a).join(b));});
+  // 3) Contoh kalimat & terjemahan
+  const E=(c,p,e,o)=>Object.assign(g(c).patterns[p-1].examples[e-1],o);
+  E(3,2,2,{id:"Bayinya menangis, dan Kinza jadi kerepotan (merasa terganggu)."});
+  E(4,4,1,{jp:"ちちは わたしに ピアノを ならわせて くれました。",rj:"Chichi wa watashi ni piano wo narawasete kuremashita.",id:"Ayah membolehkan saya belajar piano."});
+  E(4,4,2,{jp:"せんせいは がくせいに きゅうけいさせて あげました。",rj:"Sensei wa gakusei ni kyuukei sasete agemashita.",id:"Guru membolehkan murid istirahat."});
+  g(4).quiz=JSON.parse(JSON.stringify(g(4).quiz).split("ならわせました").join("ならわせてくれました").split("narawasemashita").join("narawasete kuremashita"));
+  E(9,3,2,{id:"Aduh, jamku jatuh."});
+  E(10,2,1,{id:"Sedikit demi sedikit saya jadi bisa memahami bahasa Jepang."});
+  E(10,2,2,{jp:"さいきん、さむくなってきました。",rj:"Saikin, samuku natte kimashita.",id:"Akhir-akhir ini udara mulai dingin."});
+  E(13,3,1,{jp:"かれは おとこらしい ひとです。",rj:"Kare wa otokorashii hito desu.",id:"Dia orangnya jantan (khas laki-laki)."});
+  E(14,1,2,{jp:"じかんが ないので、いそいで ください。"});
+  E(14,2,2,{jp:"だいじな かいぎなので、わすれないで ください。"});
+  E(17,2,1,{jp:"A: きのう じこに あいました。 B: それで、どうしましたか。",rj:"A: Kinou jiko ni aimashita. B: Sore de, dou shimashita ka.",id:"A: Kemarin saya mengalami kecelakaan. B: Lalu, bagaimana (kelanjutannya)?"});
+  E(17,2,2,{jp:"A: ともだちから でんわが きました。 B: それで、なんと いいましたか。",rj:"A: Tomodachi kara denwa ga kimashita. B: Sore de, nan to iimashita ka.",id:"A: Ada telepon dari teman. B: Lalu, dia bilang apa?"});
+  E(18,1,1,{id:"Kalau musim semi tiba, bunga sakura mekar."});
+  E(18,2,2,{jp:"かんがえれば、わかります。",rj:"Kangaereba, wakarimasu.",id:"Kalau dipikirkan baik-baik, akan paham."});
+  E(19,2,1,{jp:"すこし やすんだら どうですか。",rj:"Sukoshi yasundara dou desu ka.",id:"Bagaimana kalau istirahat sebentar?"});
+  E(21,2,1,{jp:"A: あたまが いたいんです。 B: それなら、くすりを のんだ ほうが いいですよ。",rj:"A: Atama ga itai n desu. B: Sore nara, kusuri wo nonda hou ga ii desu yo.",id:"A: Kepala saya sakit. B: Kalau begitu, sebaiknya minum obat."});
+  E(21,2,2,{jp:"A: あした ひまです。 B: ひまなら、てつだって ください。",rj:"A: Ashita hima desu. B: Hima nara, tetsudatte kudasai.",id:"A: Besok saya senggang. B: Kalau senggang, tolong bantu saya."});
+  g(22).patterns.forEach(p=>{p.mean=p.mean.split("Dalam hal").join("Jika");p.examples.forEach(e=>{e.id=e.id.split("Dalam hal").join("Jika");});});
+  g(29).patterns[2].examples.push({jp:"どうぞ めしあがって ください。",rj:"Douzo meshiagatte kudasai.",id:"Silakan dimakan."},{jp:"しゃちょうは なんと おっしゃいましたか。",rj:"Shachou wa nan to osshaimashita ka.",id:"Apa kata Direktur?"});
+  // 4) Glosarium & perbandingan tambahan
+  g(1).explanation.push("<b>📖 Istilah yang dipakai di seluruh materi:</b> <b>Kelompok I/II/III</b> = jenis kata kerja (Kelompok I seperti いく・のむ; Kelompok II seperti たべる・みる; Kelompok III: する dan くる). <b>Bentuk kamus</b> = bentuk yang tercantum di kamus (いく, たべる). <b>Stem</b> = bentuk ます tanpa ます (いき, たべ). <b>Bentuk biasa (普通形)</b> = bentuk kamus, ない, た, なかった; untuk kata benda dan kata sifat-na: だ, じゃない, だった, じゃなかった.");
+  COMPARE_GROUPS.push({title:"Empat Wajah ～られる / ～させる (Potensial, Pasif, Kausatif, Kausatif-pasif)",intro:"Bentuknya mirip, artinya beda. Lihat siapa pelakunya dan partikel yang dipakai.",items:[
+   {pattern:"Potensial (Bab 2)",usage:"Kata kerja Kelompok II: ～られる = bisa. Objek biasanya が.",jp:"わたしは さしみが たべられます。",id:"Saya bisa makan sashimi."},
+   {pattern:"Pasif (Bab 3)",usage:"～られる = dikenai tindakan. Pelaku ditandai に.",jp:"さかなが ねこに たべられました。",id:"Ikannya dimakan kucing."},
+   {pattern:"Kausatif (Bab 4)",usage:"～させる = menyuruh/membiarkan. Pihak yang disuruh ditandai に (atau を).",jp:"ははは こどもに やさいを たべさせました。",id:"Ibu menyuruh anak makan sayur."},
+   {pattern:"Kausatif-pasif (Bab 5)",usage:"～させられる = dipaksa. Pihak yang memaksa ditandai に.",jp:"こどもは ははに やさいを たべさせられました。",id:"Anak dipaksa ibu makan sayur."}]});
+  COMPARE_GROUPS.push({title:"Glosarium Istilah",intro:"Istilah yang dipakai di seluruh 30 bab.",items:[
+   {pattern:"Kelompok I / II / III",usage:"I: akhiran -u biasa (いく, のむ). II: berakhiran る setelah bunyi i/e (たべる, みる). III: する, くる.",jp:"かく (I), たべる (II), する (III)",id:"menulis, makan, melakukan"},
+   {pattern:"Bentuk kamus / stem",usage:"Bentuk kamus = いく. Stem = bentuk ます tanpa ます (いき).",jp:"いきます → いき + すぎる",id:"pergi → terlalu banyak pergi"},
+   {pattern:"Bentuk biasa (普通形)",usage:"Kata kerja/kata sifat-i: kamus, ない, た, なかった. Kata benda/kata sifat-na: だ, じゃない, だった, じゃなかった.",jp:"いく／いかない／いった／いかなかった",id:"pergi／tidak pergi／pergi (lampau)／tidak pergi (lampau)"}]});
+  // 5) Penyeragaman istilah
+  const cap=s=>s.replace(/(^|\. |\| )(kata (?:kerja|benda|sifat-i|sifat-na))/g,(m,a,b)=>a+b[0].toUpperCase()+b.slice(1));
+  const T=s=>{ if(typeof s!=="string")return s;
+    s=s.replace(/V-ちゃった/g,"～ちゃった").replace(/V-kamus/g,"kata kerja bentuk kamus").replace(/V-stem/g,"stem kata kerja").replace(/V-ta\b/g,"kata kerja bentuk た").replace(/V-([ぁ-ん]+)/g,"kata kerja bentuk $1")
+     .replace(/(^|[\s(\/:;])V(?=[\s\/+,)])/g,"$1kata kerja")
+     .replace(/\b[Ii]-adj\b/g,"kata sifat-i").replace(/\b[Nn]a-adj\b/g,"kata sifat-na").replace(/\b[Nn]omina\b/g,"kata benda")
+     .replace(/bentuk dasar tanpa/g,"tanpa").replace(/bentuk dasar \+/g,"langsung +").replace(/\bkelompok (I{1,3})\b/g,"Kelompok $1")
+     .replace(/\bverba\b/g,"kata kerja").replace(/\bVerba\b/g,"Kata kerja").replace(/\b(HANYA|TIDAK|PERNAH|HARUS|TANPA|BUKAN)\b/g,m=>m.toLowerCase());
+    if(!/📖/.test(s)) s=s.replace(/普通形/g,"bentuk biasa");
+    return cap(s); };
+  Object.keys(PATTERN_EXTRA).forEach(k=>PATTERN_EXTRA[k].forEach(x=>{x.form=T(x.form);x.note=T(x.note);x.err=T(x.err);}));
+  Object.keys(CH_NOTES).forEach(k=>{CH_NOTES[k]=T(CH_NOTES[k]);});
+  COMPARE_GROUPS.forEach(gr=>{gr.title=T(gr.title);gr.intro=T(gr.intro);gr.items.forEach(it=>{it.usage=T(it.usage);});});
+  CHAPTERS.forEach(c=>{c.explanation=c.explanation.map(T);c.patterns.forEach(p=>{p.mean=T(p.mean);});c.quiz.dropdown.forEach(d=>{if(d.why)d.why=T(d.why);});});
+})();
 </script>
 </body>
 </html>
