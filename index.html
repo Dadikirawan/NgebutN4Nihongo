@@ -262,6 +262,13 @@
     .app { max-width: 980px; }
     .chapter-list { grid-template-columns: 1fr; }
   }
+
+  .vocab-row { flex-wrap: wrap; row-gap: 2px; }
+  .vocab-row .rj { flex: 1 1 110px; min-width: 0; }
+  .vocab-row .id { flex: 0 1 auto; max-width: 100%; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .vocab-row .id { flex-basis: 100%; margin-left: 0; text-align: left; }
+  }
 </style>
 </head>
 <body>
@@ -433,7 +440,9 @@
 <script>
 const TOTAL_CHAPTERS = 30;
 
+const CH_NOTES = {"1": "<b>📌 Catatan ～んです.</b> Pernyataan: memberi alasan/penjelasan (“soalnya…”). Pertanyaan ～んですか: pembicara melihat sesuatu yang janggal lalu minta penjelasan (“ada apa? kok…”), lebih peduli daripada です/ますか biasa. Salah umum: ✗ いきますんです → ○ いくんです; ✗ びょうきだんです → ○ びょうきなんです. Jangan dipakai untuk fakta netral (perkenalan diri, pengumuman).", "2": "<b>📌 Partikel を → が.</b> Pada bentuk potensial, objek biasanya berubah dari を menjadi が: にほんごを はなします → にほんごが はなせます (Saya bisa berbicara bahasa Jepang). Rumus: kelompok 1 u→e+る (かく→かける); kelompok 2 ～られる (たべる→たべられる); する→できる; くる→こられる. Bentuk たべれる lazim di lisan tetapi bukan bentuk baku. Untuk kata kerja tak-sengaja (みえる, きこえる) tetap が.", "3": "<b>📌 Pasif biasa vs pasif kerugian.</b> Pasif biasa fokus pada benda/kejadian: ここで くるまが つくられます (Mobil dibuat di sini). Pasif kerugian (迷惑の受身) menunjukkan subjek dirugikan: あめに ふられました (Saya kehujanan), ともだちに ケーキを たべられました (Kue saya dimakan teman). Pelaku ditandai に. Kata kerja tak-berobjek (ふる, くる, なく) hanya bisa pasif dalam arti kerugian.", "4": "<b>📌 Kausatif vs kausatif-pasif.</b> Kausatif (～させる) = A menyuruh/mengizinkan B: ははは こどもに やさいを たべさせます (Ibu menyuruh anak makan sayur). Kausatif-pasif (～させられる) = B dipaksa A: こどもは ははに やさいを たべさせられます. Rumus kausatif: kelompok 1 u→a+せる, kelompok 2 る→させる, する→させる, くる→こさせる.", "5": "<b>📌 Bentuk pendek kausatif-pasif.</b> Kelompok 1 boleh dipersingkat: ～せられる → ～される (のませられる → のまされる, かかせられる → かかされる). Pengecualian: kata kerja berakhiran す (はなす) tidak dipersingkat → はなさせられる. Kelompok 2 dan kata kerja tak beraturan tidak dipersingkat (たべさせられる, させられる, こさせられる).", "6": "<b>📌 意向形 vs 意向形＋と思います.</b> 意向形 saja (いこう) = ajakan/niat spontan, kasual: いっしょに いこう (Ayo pergi bersama). ＋と思います = niat/rencana pembicara yang disampaikan sopan dan lebih lunak: らいねん にほんへ いこうと おもいます (Saya berpikir untuk pergi ke Jepang tahun depan). Untuk niat orang lain pakai ～おもっています.", "7": "<b>📌 あげる / もらう / くれる.</b> Perhatikan arah kebaikan: わたしは ともだちに てつだって あげました (saya menolong teman). わたしは ともだちに てつだって もらいました (saya ditolong teman; pemberi ditandai に). ともだちが てつだって くれました (teman menolong saya; sudut pandang penerima). ～てあげる ke orang yang lebih tinggi terdengar menggurui.", "8": "<b>📌 ～ておく.</b> Persiapan sebelumnya atau membiarkan keadaan: りょこうの まえに ホテルを よやくして おきます (Saya pesan hotel lebih dulu). Ada nuansa “untuk keperluan nanti”. Beda dengan ～てしまう (lihat Bab 9).", "9": "<b>📌 ～ておく vs ～てしまう.</b> ～ておく = persiapan/kondisi dibiarkan; ～てしまう = (1) tuntas: しゅくだいを ぜんぶ やって しまいました, (2) penyesalan: さいふを わすれて しまいました. Kasual: ～ちゃう/～じゃう. Penyesalan tidak dipakai untuk hal yang disengaja.", "10": "<b>📌 ～ていく vs ～てくる.</b> ～ていく = menjauh dari pembicara/berlanjut ke depan: かさを もって いきます; これからも ふえて いくでしょう. ～てくる = mendekat/pergi lalu kembali/perubahan sampai sekarang: パンを かって きます; さむく なって きました.", "11": "<b>📌 Dua jenis そうです.</b> [Bentuk biasa]＋そうです = kabarnya (ふるそうです). [Stem]＋そうです = tampaknya (ふりそうです). Kata sifat-i: おいしい→おいしそう; よい→よさそう; ない→なさそう. Salah umum: ✗ おいしいそうです untuk “tampak enak”.", "12": "<b>📌 ようです vs みたいです.</b> Keduanya = sepertinya (berdasar pengamatan). みたい lebih kasual. Rumus ようです: nomina＋の, kata sifat-na＋な, lainnya bentuk biasa. みたい: nomina/na tanpa な/の. Jangan dipakai untuk dugaan visual sesaat (pakai stem＋そう).", "13": "<b>📌 ～らしいです.</b> Berdasar kabar yang beredar, pembicara tidak menjamin kebenarannya. Berbeda dengan ようです (pengamatan sendiri). Setelah nomina, らしい juga dapat bermakna “khas/pantas”: おとこらしい (khas laki-laki).", "14": "<b>📌 ので vs から.</b> ので = alasan objektif, lembut, cocok untuk situasi formal/permohonan. から = alasan subjektif dan boleh diikuti perintah/ajakan: あついから、まどを あけて ください. Nomina/na＋なので; kata kerja/i bentuk biasa＋ので.", "15": "<b>📌 のに.</b> “Padahal” — hasil bertentangan dengan harapan, ada nuansa ketidakpuasan: べんきょうしたのに、ふごうかくでした. Rumus mirip ので (nomina/na＋なのに). Tidak diikuti perintah/ajakan. Jangan tertukar dengan ～ても.", "16": "<b>📌 ～し.</b> Menyebut beberapa alasan/sifat sekaligus dalam satu kalimat (daftar, implisit “dan lagi”): やすいし、おいしいし、よく いきます. Bentuk biasa＋し; nomina/na＋だ＋し. Satu alasan saja pun boleh, bernuansa “selain itu masih ada alasan lain”.", "17": "<b>📌 それで.</b> Awal kalimat baru, menyatakan akibat dari kalimat sebelumnya, bukan perintah/ajakan. Bedakan dari それに (tambahan) dan だから (alasan pembicara).", "18": "<b>📌 Ringkas bersyarat.</b> Lihat tabel perbandingan ば/たら/と/なら/場合は di menu Perbandingan Pola.", "23": "<b>📌 Peringatan.</b> 命令形 terdengar keras/kasar; dipakai oleh laki-laki kepada bawahan, di olahraga, rambu (とまれ), atau pidato. Jangan dipakai kepada atasan atau orang baru kenal; pilih ～てください. Bentuk larangan ～な juga kasar.", "24": "<b>📌 つもり vs 予定.</b> つもり = niat pribadi (bisa berubah): にほんへ いく つもりです. 予定 = jadwal/rencana tetap yang melibatkan pihak lain: 3じに いく よていです. Negatif: ～ない つもりです (berniat tidak) vs ～つもりは ありません (tidak berniat sama sekali).", "25": "<b>📌 はず.</b> Keyakinan berdasarkan alasan logis: もう つくはずです (Seharusnya sudah tiba). Nomina＋の＋はず; na＋な＋はず. Negatif: ～ない はずです. Tidak untuk niat/keinginan sendiri.", "26": "<b>📌 はず vs かもしれない.</b> はず ≈ yakin (80–90%) dengan dasar; かもしれません ≈ mungkin (±50%), tanpa dasar kuat. Nomina/na tanpa だ: あめ かもしれません.", "27": "<b>📌 Fungsi.</b> ～すぎる = berlebihan (stem kata kerja/ i-adj tanpa い, na-adj): たべすぎました; たかすぎます. ～やすい = mudah; ～にくい = sulit. Jangan keliru: ✗ おおきいすぎる → ○ おおきすぎる.", "28": "<b>📌 Kata kerja majemuk.</b> Stem＋はじめる (mulai), ＋つづける (terus), ＋おわる (selesai). Contoh: ふり はじめました (mulai turun). Tidak dipakai dengan kata kerja yang berubah seketika (しぬ, つく).", "29": "<b>📌 Sonkeigo.</b> Meninggikan tindakan lawan bicara/pihak yang dihormati. Pola: お＋stem＋に なる; ～られる; kata khusus (いらっしゃる, めしあがる, なさる). Pengecualian: kata kerja satu suku kata (みる→ごらんになる). Jangan dipakai untuk tindakan sendiri.", "30": "<b>📌 Kenjougo.</b> Merendahkan tindakan sendiri: お＋stem＋する; kata khusus (まいる, いただく, もうす, うかがう). Contoh: わたしが お もちします. Jangan dipakai untuk tindakan orang yang dihormati."};
 const COMPARE_GROUPS = [
+  ...([{"title": "Memberi & Menerima Bantuan: ～てあげる vs ～てもらう vs ～てくれる", "intro": "Ketiganya sama-sama ‘dibantu’, bedanya sudut pandang pelaku.", "items": [{"pattern": "～てあげる", "usage": "Saya/kelompok saya melakukan sesuatu untuk orang lain.", "jp": "ともだちに ほんを かして あげました。", "id": "Saya meminjamkan buku kepada teman."}, {"pattern": "～てもらう", "usage": "Saya menerima bantuan; pelaku ditandai に.", "jp": "ともだちに ほんを かして もらいました。", "id": "Saya dipinjami buku oleh teman."}, {"pattern": "～てくれる", "usage": "Orang lain melakukan sesuatu untuk saya (pelaku jadi subjek).", "jp": "ともだちが ほんを かして くれました。", "id": "Teman meminjamkan buku kepada saya."}]}, {"title": "～ておく vs ～てしまう", "intro": "Keduanya menambah nuansa pada kata kerja utama.", "items": [{"pattern": "～ておく", "usage": "Persiapan lebih dulu/dibiarkan.", "jp": "ホテルを よやくして おきます。", "id": "Saya memesan hotel lebih dulu."}, {"pattern": "～てしまう", "usage": "Selesai tuntas atau menyesal.", "jp": "さいふを わすれて しまいました。", "id": "Dompet saya terlanjur tertinggal."}]}, {"title": "～ていく vs ～てくる", "intro": "Perhatikan arah gerak dan perubahan.", "items": [{"pattern": "～ていく", "usage": "Menjauh dari pembicara/berlanjut ke depan.", "jp": "ここから あるいて いきます。", "id": "Saya pergi berjalan kaki dari sini."}, {"pattern": "～てくる", "usage": "Mendekat/pergi lalu kembali/perubahan sampai sekarang.", "jp": "さむく なって きました。", "id": "Cuaca sudah mulai dingin."}]}, {"title": "Alasan & Pertentangan: ～ので vs ～から vs ～のに", "intro": "Memilih alasan objektif, subjektif atau pertentangan.", "items": [{"pattern": "～ので", "usage": "Alasan objektif dan sopan.", "jp": "あめなので、うちに います。", "id": "Karena hujan, saya di rumah."}, {"pattern": "～から", "usage": "Alasan subjektif; boleh diikuti perintah/ajakan.", "jp": "あついから、まどを あけて ください。", "id": "Karena panas, tolong buka jendela."}, {"pattern": "～のに", "usage": "Padahal; hasil di luar harapan.", "jp": "べんきょうしたのに、わかりません。", "id": "Padahal sudah belajar, saya tidak paham."}]}, {"title": "つもり vs 予定 / はず vs かもしれない", "intro": "Niat vs jadwal; keyakinan vs kemungkinan.", "items": [{"pattern": "～つもり", "usage": "Niat pribadi.", "jp": "らいねん にほんへ いく つもりです。", "id": "Saya berniat ke Jepang tahun depan."}, {"pattern": "～よてい", "usage": "Jadwal yang sudah ditetapkan.", "jp": "3じに いく よていです。", "id": "Jadwalnya saya pergi jam 3."}, {"pattern": "～はず", "usage": "Yakin berdasar alasan logis.", "jp": "もう つくはずです。", "id": "Seharusnya sudah tiba."}, {"pattern": "～かもしれない", "usage": "Mungkin; tanpa dasar kuat.", "jp": "あした あめかもしれません。", "id": "Besok mungkin hujan."}]}]),
   {
     title: "Kalimat Bersyarat: ~ば vs ~たら vs ~と vs ~なら",
     intro: "Keempatnya sering diterjemahkan \"kalau/jika\", tapi masing-masing punya momen yang paling pas dipakai.",
@@ -441,6 +450,7 @@ const COMPARE_GROUPS = [
       { pattern: "~ば", usage: "Syarat umum yang berlaku berulang/sebagai aturan (kebiasaan, hukum alam) — bukan satu kejadian spesifik.", jp: "はるに なれば、さくらが さきます。", id: "Kalau musim semi tiba, bunga sakura mekar." },
       { pattern: "~たら", usage: "Syarat untuk satu kejadian spesifik, bisa juga untuk masa lalu — bentuk paling fleksibel & paling sering dipakai sehari-hari.", jp: "あめが ふったら、うちに います。", id: "Kalau hujan turun (nanti), saya di rumah saja." },
       { pattern: "~と", usage: "Hasil terjadi otomatis/pasti begitu syaratnya terpenuhi — tidak dipakai untuk ajakan, perintah, atau permintaan.", jp: "はるに なると、さくらが さきます。", id: "Begitu musim semi tiba, sakura (pasti) mekar." },
+      { pattern: "~ばあいは", usage: "Dalam hal/seandainya terjadi X (aturan, prosedur, antisipasi).", jp: "かじの ばあいは、1ばんに でんわして ください。", id: "Jika terjadi kebakaran, tolong hubungi 119." },
       { pattern: "~なら", usage: "Merespons topik yang baru disebut lawan bicara; syaratnya biasanya mendahului akibatnya dari segi waktu/logika.", jp: "にほんへ いくなら、はるが いいです。", id: "Kalau (soal) pergi ke Jepang, musim semi itu bagus." }
     ]
   },
@@ -744,11 +754,12 @@ function openChapter(id) {
       <div><span class="pattern-num">${idx+1}</span><span class="pattern-jp">${escapeHtml(p.jp)}</span></div>
       <div class="pattern-mean">${escapeHtml(p.mean)}</div>
       ${examplesHtml}
+      ${(()=>{const x=(PATTERN_EXTRA[id]||[])[idx];return x?`<div style="margin-top:10px;padding:10px 12px;border-left:3px solid var(--indigo);background:var(--indigo-soft);border-radius:6px;font-size:13.5px;"><div><b>Rumus:</b> ${escapeHtml(x.form)}</div><div style="margin-top:4px;"><b>Catatan:</b> ${escapeHtml(x.note)}</div><div style="margin-top:4px;color:var(--vermillion);"><b>Hindari:</b> ${escapeHtml(x.err)}</div></div>`:""})()}
     `;
     wrap.appendChild(block);
   });
 
-  document.getElementById("explanationBox").innerHTML = ch.explanation.map(p => `<p>${p}</p>`).join("");
+  document.getElementById("explanationBox").innerHTML = ch.explanation.concat(CH_NOTES[id] ? [CH_NOTES[id]] : []).map(p => `<p>${p}</p>`).join("");
 
   document.getElementById("chkVocab").checked = cs.vocab;
   document.getElementById("chkMateri").checked = cs.materi;
@@ -951,7 +962,7 @@ function renderQuizQuestion() {
   } else if (item.type === "build") {
     const q = item.data;
     buildSelection = [];
-    const shuffledTiles = shuffle(q.tiles);
+    let shuffledTiles = shuffle(q.tiles); for (let k=0;k<10 && JSON.stringify(shuffledTiles)===JSON.stringify(q.answer);k++) shuffledTiles = shuffle(q.tiles);
     const kindLabel = BUILD_KIND_LABEL[q.kind || "normal"];
     card.innerHTML = `
       <div class="q-kind">Soal ${quizIndex+1} dari ${quizQueue.length} · ${escapeHtml(kindLabel)}</div>
@@ -997,6 +1008,8 @@ function renderBuildLine(q) {
   });
 }
 
+function whyText(q){ if(q.why) return q.why; const ch=CHAPTERS.find(c=>c.id===currentChapterId); return ch?ch.explanation[0].replace(/<[^>]+>/g,"").slice(0,170)+"…":""; }
+function whyHtml(q,ok,ans){ return ok?"":`<div class="sub">Jawaban benar: ${escapeHtml(ans)}<br>Pembahasan: ${escapeHtml(whyText(q))}</div>`; }
 function checkFlashcard(btn, chosen, correct) {
   if (quizAnswered) return; quizAnswered = true;
   const isCorrect = chosen === correct;
@@ -1021,7 +1034,7 @@ function checkDropdown(q) {
   if (isCorrect) { quizCorrect++; clearWrongAnswer(quizQueue[quizIndex]); } else { recordWrongAnswer(quizQueue[quizIndex]); }
   const fb = document.getElementById("feedback");
   fb.className = "feedback-row " + (isCorrect ? "correct" : "incorrect");
-  fb.innerHTML = `<span class="verdict">${isCorrect ? "✓ Benar!" : "✗ Kurang tepat"}</span><span class="tr">${escapeHtml(q.tr)}</span>`;
+  fb.innerHTML = `<span class="verdict">${isCorrect ? "✓ Benar!" : "✗ Kurang tepat"}</span><span class="tr">${escapeHtml(q.tr)}</span>${whyHtml(q,isCorrect,q.answer)}`;
   document.getElementById("checkBtn").disabled = true;
   document.getElementById("nextBtn").disabled = false;
 }
@@ -1033,7 +1046,7 @@ function checkBuild(q) {
   if (isCorrect) { quizCorrect++; clearWrongAnswer(quizQueue[quizIndex]); } else { recordWrongAnswer(quizQueue[quizIndex]); }
   const fb = document.getElementById("feedback");
   fb.className = "feedback-row " + (isCorrect ? "correct" : "incorrect");
-  fb.innerHTML = `<span class="verdict">${isCorrect ? "✓ Benar!" : "✗ Kurang tepat"}</span><span class="tr">${escapeHtml(q.tr)}</span>`;
+  fb.innerHTML = `<span class="verdict">${isCorrect ? "✓ Benar!" : "✗ Kurang tepat"}</span><span class="tr">${escapeHtml(q.tr)}</span>${whyHtml(q,isCorrect,q.answer.join(" "))}`;
   document.getElementById("checkBtn").disabled = true;
   document.getElementById("nextBtn").disabled = false;
 }
@@ -1061,6 +1074,7 @@ function finishQuiz() {
     const cs = chapterState(store, currentChapterId);
     cs.bestScore = Math.max(cs.bestScore, pct);
     if (pct >= 80) cs.quizPassed = true;
+    document.getElementById("chkQuiz").checked = cs.quizPassed;
     if (pct === 100) store.hadPerfectScore = true;
     saveStore(store);
 
@@ -3230,6 +3244,294 @@ const CHAPTERS = [
   }
 }
 ];
+/* ===== REVISI TAHAP 1: Bab 1-6 ===== */
+const PATTERN_EXTRA = {
+1:[
+{form:"Kata kerja / kata sifat-i: bentuk biasa + んです (いく→いくんです; おいしい→おいしいんです).",note:"Dalam pernyataan, んです memberi alasan atau latar belakang (“soalnya…”).",err:"✗ いきますんです → ○ いくんです"},
+{form:"Nomina / kata sifat-na + な + んです (kini); + だった + んです (lampau); negatif: じゃ ない + んです.",note:"Contoh: ひまなんです, びょうきじゃ ないんです.",err:"✗ びょうきだんです → ○ びょうきなんです"},
+{form:"Bentuk biasa + んですか (nomina/na: + なんですか).",note:"Dalam pertanyaan, んですか dipakai saat pembicara melihat tanda tertentu (wajah pucat, terlambat) lalu meminta penjelasan; nadanya peduli. Jawabannya cukup ～んです, bukan ～んですか.",err:"Jangan memakai んですか untuk pertanyaan netral tanpa tanda apa pun, mis. menanyakan hobi."},
+{form:"Negatif: ～ない + んです; lampau: ～た + んです; lampau negatif: ～なかった + んです.",note:"Tidak dipakai untuk fakta netral seperti perkenalan diri atau pengumuman.",err:"✗ いかなかったですんです → ○ いかなかったんです"}],
+2:[
+{form:"Akhiran -u → -e + る: かく→かける, のむ→のめる, はなす→はなせる, かう→かえる.",note:"Partikel を pada objek berubah menjadi が: にほんごを はなす → にほんごが はなせる. Subjek yang bisa dapat memakai は atau に は.",err:"✗ にほんごを はなせます → ○ にほんごが はなせます"},
+{form:"Buang る + られる: たべる→たべられる, おきる→おきられる.",note:"Dalam percakapan sering ら dibuang (たべれる); ini lazim lisan, tetapi bentuk baku tetap ～られる.",err:"✗ たべれます (tulisan/ujian) → ○ たべられます"},
+{form:"する→できる; くる→こられる. Nomina + する: うんてんする→うんてんが できる.",note:"Objek dari できる selalu が.",err:"✗ くられます → ○ こられます"},
+{form:"Negatif: ～られない / ～えない; sopan: ～られません / ～えません.",note:"Bentuk potensial menyatakan kemampuan atau kemungkinan, bukan kemauan.",err:"✗ およがれません → ○ およげません"}],
+3:[
+{form:"Akhiran -u → -a + れる: しかる→しかられる, ぬすむ→ぬすまれる, ふむ→ふまれる; akhiran う→わ + れる: かう→かわれる.",note:"Pelaku ditandai に; subjek adalah pihak yang dikenai tindakan.",err:"✗ せんせいを しかられました → ○ せんせいに しかられました"},
+{form:"Buang る + られる: ほめる→ほめられる, たてる→たてられる.",note:"Bentuknya sama dengan potensial kelompok II; konteks membedakan (pelaku に vs objek が).",err:"Beda: ぶちょうに ほめられました (dipuji) vs ほめられます (bisa memuji)."},
+{form:"する→される (しょうたいする→しょうたいされる); くる→こられる.",note:"Nomina + する mengikuti する→される.",err:"✗ しょうたいられる → ○ しょうたいされる"},
+{form:"Pembentukan sama dengan pasif biasa. Subjek = pihak yang dirugikan.",note:"Pasif biasa: netral/positif (ほめられる, しょうたいされる) atau benda sebagai subjek (たてられた). Pasif kerugian: ada nuansa “merepotkan/tidak enak”, bisa dari kata kerja tak-berobjek (ふる, なく) atau saat milik subjek terkena (あしを ふまれる).",err:"✗ あめが ふられました → ○ あめに ふられました"}],
+4:[
+{form:"Akhiran -u → -a + せる: のむ→のませる, もつ→もたせる, かう→かわせる.",note:"Pihak yang disuruh ditandai に (kata kerja berobjek) atau を (kata kerja tak-berobjek).",err:"✗ もたれさせる → ○ もたせる"},
+{form:"Buang る + させる: たべる→たべさせる, ねる→ねさせる.",note:"Jangan tertukar dengan pasif/potensial (～られる).",err:"✗ たべられさせる → ○ たべさせる"},
+{form:"する→させる (しゅっちょうする→しゅっちょうさせる); くる→こさせる.",note:"Kata kerja tak-berobjek: ～を ～させる (menyuruh/memaksa), ～に ～させる (membiarkan).",err:"✗ しゅっちょうせる → ○ しゅっちょうさせる"},
+{form:"Pembentukan sama; izin biasanya dengan ～させて あげる/くれる.",note:"Menyuruh (atasan→bawahan) berbeda dengan mengizinkan (atas permintaan yang bersangkutan). Mohon izin: ～させて いただけませんか.",err:"Jangan mengartikan semua ～させる sebagai “menyuruh”; baca konteks."}],
+5:[
+{form:"Bentuk singkat kelompok I: akhiran -u → -a + される (のむ→のまされる, かく→かかされる, まつ→またされる).",note:"Bentuk panjang ～せられる (のませられる) juga benar tetapi lebih jarang.",err:"✗ のまれされる → ○ のまされる"},
+{form:"Buang る + させられる (たべる→たべさせられる, ねる→ねさせられる).",note:"Kelompok II tidak punya bentuk singkat.",err:"✗ たべされる → ○ たべさせられる"},
+{form:"する→させられる; くる→こさせられる.",note:"Nuansa: terpaksa, tidak senang.",err:"✗ ざんぎょうされました (pasif biasa) bukan “dipaksa lembur”"},
+{form:"Singkat: ～せられる → ～される (kelompok I).",note:"Pengecualian: verba berakhiran す tidak disingkat: はなす→はなさせられる (はなされる = pasif biasa “dibicarakan”).",err:"✗ はなされました (maksud: dipaksa bicara) → ○ はなさせられました"}],
+6:[
+{form:"Akhiran -u → -o + う: いく→いこう, のむ→のもう, かう→かおう, はなす→はなそう.",note:"Ajakan kasual untuk teman dan orang dekat; ke atasan pakai ましょう/ませんか.",err:"✗ いくよう → ○ いこう"},
+{form:"Buang る + よう: たべる→たべよう, みる→みよう.",note:"Bisa juga niat spontan: よし、やろう (Baik, ayo mulai).",err:"✗ たべろう → ○ たべよう"},
+{form:"する→しよう; くる→こよう.",note:"Nomina + する mengikuti する→しよう.",err:"✗ くよう → ○ こよう"},
+{form:"意向形 + と おもいます (niat sendiri); + と おもって います (sedang menimbang / niat orang lain).",note:"意向形 saja = ajakan/kehendak kasual. ＋と思います = niat pembicara yang disampaikan sopan dan lebih lunak daripada つもりです (belum pasti).",err:"✗ アッザムさんは やめようと おもいます → ○ おもって います"}]
+};
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  const ex=(jp,rj,id)=>({jp,rj,id});
+  // Bab 3: contoh tambahan pasif biasa
+  g(3).patterns[0].examples.push(ex("この ほんは にほんごで かかれて います。","Kono hon wa nihongo de kakarete imasu.","Buku ini ditulis dalam bahasa Jepang."));
+  g(3).patterns[1].examples.push(ex("この ビルは 1990ねんに たてられました。","Kono biru wa sen kyuuhyaku kyuujuu nen ni tateraremashita.","Gedung ini dibangun pada tahun 1990."));
+  // Bab 4: contoh salah kelompok dikoreksi
+  g(4).patterns[0].examples=[ex("ははは むすこに にもつを もたせました。","Haha wa musuko ni nimotsu wo motasemashita.","Ibu menyuruh anak laki-lakinya membawa barang."),ex("せんせいは がくせいに ほんを よませました。","Sensei wa gakusei ni hon wo yomasemashita.","Guru menyuruh murid membaca buku.")];
+  g(4).patterns[2].examples=[ex("しゃちょうは しゃいんを かいぎに しゅっせきさせました。","Shachou wa shain wo kaigi ni shusseki sasemashita.","Direktur menyuruh karyawan menghadiri rapat."),ex("わたしは むすめを がっこうへ こさせました。","Watashi wa musume wo gakkou e kosasemashita.","Saya menyuruh anak perempuan saya datang ke sekolah."),ex("ぶちょうは ぶかを しゅっちょうさせました。","Buchou wa buka wo shutchou sasemashita.","Kepala divisi menyuruh bawahan dinas luar."),ex("ははは むすこに へやを そうじさせました。","Haha wa musuko ni heya wo souji sasemashita.","Ibu menyuruh anak laki-lakinya membersihkan kamar.")];
+  g(4).explanation=g(4).explanation.map(t=>t.includes("そうじする")?"Kelompok I: ubah akhiran -u jadi -a, tambah せる. のむ→のませる, もつ→もたせる. Kata benda + する (そうじする, しゅっちょうする) termasuk Kelompok III.":t);
+  g(4).quiz.dropdown[4]={before:"しゃちょうは しゃいんを かいぎに",options:["しゅっせきさせました","しゅっせきしました","しゅっせきされました"],answer:"しゅっせきさせました",after:"。",tr:"Direktur menyuruh karyawan menghadiri rapat."};
+  g(4).quiz.build[2]={prompt:"Susun: \"Direktur menyuruh karyawan menghadiri rapat.\"",tiles:["しゃちょうは","しゃいんを","かいぎに","しゅっせきさせました"],answer:["しゃちょうは","しゃいんを","かいぎに","しゅっせきさせました"],tr:"Shachou wa shain wo kaigi ni shusseki sasemashita.",kind:"normal"};
+  // Bab 5: koreksi
+  g(5).patterns[0].examples[1]=ex("ぶかは しゃちょうに なんじかんも またされました。","Buka wa shachou ni nanjikan mo matasaremashita.","Bawahan dipaksa menunggu berjam-jam oleh direktur.");
+  g(5).patterns[1].mean="→ Buang る, tambah させられる (Kelompok II)";
+  g(5).patterns[1].examples=[ex("わたしは ははに にんじんを たべさせられました。","Watashi wa haha ni ninjin wo tabesaseraremashita.","Saya dipaksa ibu makan wortel."),ex("こどもは ははに はやく ねさせられました。","Kodomo wa haha ni hayaku nesaseraremashita.","Anak dipaksa ibu tidur lebih awal.")];
+  g(5).patterns[3].mean="→ Bentuk singkat: ～せられる → ～される (khusus Kelompok I, kecuali berakhiran す)";
+  g(5).patterns[3].examples=[ex("わたしは うたを うたわされました。","Watashi wa uta wo utawasaremashita.","Saya dipaksa menyanyi."),ex("わたしは ともだちに にもつを もたされました。","Watashi wa tomodachi ni nimotsu wo motasaremashita.","Saya disuruh teman membawa barang (terpaksa)."),ex("ぶちょうに スピーチを はなさせられました。","Buchou ni supiichi wo hanasaseraremashita.","Saya dipaksa kepala divisi berpidato.")];
+  g(5).explanation.push("Pengecualian bentuk singkat: kata kerja berakhiran す (はなす) tidak disingkat → はなさせられる, karena はなされる adalah pasif biasa (“dibicarakan”).");
+  g(6).patterns[3].mean="→ Niat/rencana pribadi yang lebih lunak dan belum pasti dibanding つもり";
+  // Soal pembeda pola mirip (+ pembahasan)
+  const D=(before,options,answer,tr,why)=>({before,options,answer,after:"。",tr,why});
+  const X={
+  1:[D("A: どうして こなかったんですか。 B: かぜ",["なんです","だんです","んです"],"なんです","Soalnya saya masuk angin.","Nomina + な + んです; だ berubah menjadi な."),D("かおが あおいですね。どう",["したんですか","しますんですか","するですか"],"したんですか","Wajah Anda pucat; ada apa?","んですか dipasang pada bentuk biasa (した), bukan bentuk ます."),D("すみません、きょうは ちょっと ようじが ある",["んです","ますんです","だんです"],"んです","Maaf, hari ini saya ada urusan.","Memberi alasan saat menolak ajakan → ～んです.")],
+  2:[D("わたしは ピアノ",["が ひけます","を ひけます","が ひきます"],"が ひけます","Saya bisa bermain piano.","Objek kata kerja potensial biasanya が."),D("わたしは さしみが",["たべられます","たべさせます","たべます"],"たべられます","Saya bisa makan sashimi.","Kelompok II potensial = ～られる; ～させる berarti menyuruh."),D("A: あした こられますか。 B: いいえ、しごとが あるので",["こられません","きません","こません"],"こられません","Tidak bisa datang karena ada kerja.","くる→こられる (potensial); こられません = tidak bisa.")],
+  3:[D("この たてものは 200ねんまえに",["たてられました","たてました","たてさせました"],"たてられました","Gedung ini dibangun 200 tahun lalu.","Benda sebagai subjek, pelaku tak disebut → pasif biasa."),D("バスで となりの ひとに あしを",["ふまれました","ふみました","ふませました"],"ふまれました","Di bus kaki saya diinjak penumpang sebelah.","Pasif kerugian: milik saya (kaki) terkena tindakan."),D("わたしは せんせいに",["ほめられました","ほめました","ほめさせました"],"ほめられました","Saya dipuji guru.","Subjek dikenai tindakan + pelaku に → pasif.")],
+  4:[D("こどもに やさいを",["たべさせます","たべられます","たべさせられます"],"たべさせます","Menyuruh anak makan sayur.","Pelaku = penyuruh → kausatif. たべさせられます = dipaksa (Bab 5)."),D("ははは むすこに にもつを",["もたせました","もちられました","もたせられました"],"もたせました","Ibu menyuruh anak membawa barang.","Kelompok I: もつ→もたせる. もたせられる = si anak yang dipaksa."),D("むすこが てつだいたいと いったので、ははは むすこに へやを そうじ",["させて あげました","させられました","されました"],"させて あげました","Karena anak ingin membantu, ibu membiarkannya membersihkan kamar.","Izin diberikan → ～させて あげる.")],
+  5:[D("わたしは ともだちに にもつを",["もたされました","もたせました","もたれました"],"もたされました","Saya terpaksa membawakan barang teman.","Terpaksa = kausatif-pasif; kelompok I disingkat ～される."),D("わたしは ははに やさいを",["たべさせられました","たべされました","たべられました"],"たべさせられました","Saya dipaksa ibu makan sayur.","Kelompok II tidak punya bentuk singkat (✗ たべされる)."),D("ぶちょうに スピーチを",["はなさせられました","はなされました","はなせられました"],"はなさせられました","Saya dipaksa kepala divisi berpidato.","Verba berakhiran す tidak disingkat; はなされる = pasif biasa.")],
+  6:[D("こんばん、いっしょに ごはんを",["たべよう","たべたい","たべようと おもいます"],"たべよう","Ayo makan malam bersama.","Ajakan kasual → 意向形 saja."),D("わたしは らいねん にほんへ",["いこうと おもいます","いこうですか","いきましょう"],"いこうと おもいます","Tahun depan saya berpikir untuk pergi ke Jepang.","Niat sendiri yang disampaikan sopan → 意向形 + と おもいます."),D("アッザムさんは らいねん かいしゃを",["やめようと おもっています","やめようと おもいます","やめよう"],"やめようと おもっています","Azzam berpikir berhenti kerja tahun depan.","Subjek orang ketiga → おもっています.")]
+  };
+  const BAD={1:"いたくんです",2:"はなさせます",3:"しからせました",4:"ならわれました",5:"のませました",6:"いくよう"};
+  for(let n=1;n<=6;n++){const q=g(n).quiz;q.dropdown.push(...X[n]);
+    q.build.forEach(b=>{if(b.kind==="normal"&&b.tiles.length>=2&&!b.answer.includes(BAD[n])){b.tiles=[...b.tiles,BAD[n]];b.prompt+=" (ada 1 kata pengecoh)";}});}
+})();
+/* ===== REVISI TAHAP 2: Bab 7-13 ===== */
+Object.assign(PATTERN_EXTRA,{
+7:[
+{form:"[Saya] は [penerima] に + objek を + V-て あげる (おしえる→おしえてあげる).",note:"Arah: わたし ➜ orang lain. Ilustrasi satu kejadian: わたしが ともだちに てつだって あげた = ともだちに てつだって もらった (sudut pandang teman) = ともだちが てつだって くれた (jika teman yang menolong saya). Ke atasan, ～てあげる terdengar menggurui; pakai tawaran ～ましょうか.",err:"✗ せんせいに にもつを もって あげます → ○ せんせいの にもつを もちましょうか"},
+{form:"[Penerima/saya] は [pemberi] に (から) + V-て もらう.",note:"Arah: orang lain ➜ saya, subjek = penerima (saya yang diuntungkan atau memintanya). Pemberi ditandai に.",err:"✗ ともだちが かして もらいました → ○ ともだちに かして もらいました"},
+{form:"[Pemberi] が (わたしに) + V-て くれる.",note:"Arah: orang lain ➜ saya/keluarga saya, subjek = pemberi; ada rasa terima kasih. Penerimanya harus saya atau pihak dalam saya.",err:"✗ わたしは ともだちに おしえて くれました → ○ ともだちが おしえて くれました"},
+{form:"V-て + いただけませんか (permintaan sangat sopan).",note:"Lebih halus dari ～てください dan ～てもらえませんか; untuk atasan atau orang asing.",err:"✗ いただきませんか (maksud meminta) → ○ いただけませんか"}],
+8:[
+{form:"V-て + おきます (かう→かっておく; コピーする→コピーしておく).",note:"Persiapan untuk keperluan nanti, sering dengan ～まえに. Juga berarti “membiarkan keadaan”: まどを あけて おきます (jendela dibiarkan terbuka).",err:"✗ きのう テレビを みて おきました (bukan persiapan)"},
+{form:"V-て + おきました; negatif: ～て おきませんでした / ～て おかなかった.",note:"Menekankan persiapan sudah beres dan hasilnya siap dipakai.",err:"✗ よやくして おきます (maksud: sudah) → ○ よやくして おきました"},
+{form:"ておく → とく; でおく → どく (のんでおく→のんどく).",note:"Kasual saja; tidak untuk tulisan atau situasi formal.",err:"✗ のんとく → ○ のんどく"},
+{form:"V-て + おかなくては いけません / おかなければ なりません.",note:"Menegaskan bahwa sesuatu wajib disiapkan lebih dulu.",err:"✗ おかなくて いけません → ○ おかなくては いけません"}],
+9:[
+{form:"V-て + しまいます (selesai tuntas); sering dengan ぜんぶ, もう.",note:"Menekankan titik akhir yang tuntas. Berbeda dengan ておく (persiapan).",err:"✗ ぜんぶ たべて おきました (maksud: habis) → ○ たべて しまいました"},
+{form:"V-て + しまいました; kasual: V-ちゃった.",note:"Penyesalan atas hal yang tidak disengaja; sering dengan うっかり/つい.",err:"✗ わざと こわして しまいました → ○ わざと こわしました (sengaja)"},
+{form:"て＋しまう→ちゃう; で＋しまう→じゃう (のんでしまう→のんじゃう).",note:"Kasual; tidak untuk tulisan formal.",err:"✗ のんちゃった → ○ のんじゃった"},
+{form:"V-て + しまいそうです (stem + そう).",note:"Prediksi hal tidak diinginkan yang hampir terjadi.",err:"✗ なきて しまいそうです → ○ ないて しまいそうです"}],
+10:[
+{form:"V-て + いきます (perubahan berlanjut ke depan); sering これから.",note:"Dengan kata kerja gerak: もっていく = membawa pergi (menjauh dari pembicara).",err:"✗ ふえて きます (maksud: akan terus bertambah) → ○ ふえて いきます"},
+{form:"V-て + きます (perubahan dari lampau sampai kini); sering いままで, だんだん.",note:"Juga untuk keadaan yang mulai muncul: おなかが すいて きました (mulai lapar).",err:"✗ さむく なって いきました (sekarang mulai dingin) → ○ きました"},
+{form:"Pasangan: いままで ～て きた / これから ～て いく.",note:"Garis waktu: lampau → sekarang → depan.",err:"✗ いままで がんばって いきました → ○ がんばって きました"},
+{form:"V-て + きます (pergi lalu kembali; membawa kemari); もって きます vs もって いきます.",note:"いって きます = pergi lalu kembali; もって くる = membawa ke sini; もって いく = membawa ke sana.",err:"✗ かさを もって いきました (maksud: membawa ke sini) → ○ もって きました"}],
+11:[
+{form:"普通形 + そうです: ふる→ふるそうです; たかい→たかいそうです; ひまだ→ひまだそうです; あめだ→あめだそうです.",note:"Kabar dari sumber lain; sering dengan ～に よると. Tidak ada negatif pada そうです sendiri: ubah kalimat sebelumnya (ふらないそうです, ふったそうです).",err:"✗ ふるそうじゃ ありません → ○ ふらないそうです"},
+{form:"Stem ます + そうです (ふり→ふりそうです); i-adj tanpa い (おいし→おいしそう); na-adj tanpa な (しずか→しずかそう).",note:"Berdasar penampilan yang dilihat sekarang; tidak untuk nomina. Negatif: ふりそうも ありません.",err:"✗ おいしいそうです (maksud: tampak enak) → ○ おいしそうです"},
+{form:"i-adj: い→そう (たのしそう, あぶなそう); na-adj: tambah そう; いい→よさそう; ない→なさそう.",note:"Negatif i-adj: おもしろくなさそう.",err:"✗ いそうです → ○ よさそうです"},
+{form:"伝聞: 普通形+そうです. 様態: stem+そうです.",note:"Cara cepat membedakan: bentuk kamus/た sebelum そうです = kabar; stem/akar kata = tampaknya.",err:"✗ たかいそうです (maksud: tampak mahal) → ○ たかそうです"}],
+12:[
+{form:"Kata kerja/i-adj: 普通形; na-adj: ＋な; nomina: ＋の + ようです.",note:"Dugaan dari pengamatan/bukti; lebih formal.",err:"✗ しずかだようです → ○ しずかなようです"},
+{form:"Kata kerja/i-adj: 普通形; na-adj/nomina: bentuk dasar tanpa な/の/だ + みたいです.",note:"Kasual; ucapan sehari-hari.",err:"✗ がくせいのみたいです → ○ がくせいみたいです"},
+{form:"Nomina + の + ようです / nomina + みたいです.",note:"Perumpamaan, bukan dugaan: “seperti X”.",err:"✗ てんしみたいのです → ○ てんしみたいです"},
+{form:"Nomina + の + ように + V; nomina + みたいに + V; V 普通形 + ように.",note:"Keterangan cara: “seperti…”.",err:"✗ とりみたいのように → ○ とりのように / とりみたいに"}],
+13:[
+{form:"V / i-adj: 普通形 + らしいです (ふるらしい; たかいらしい).",note:"Berdasar kabar/info yang beredar; pembicara tidak menjamin kebenarannya. Berbeda dengan ようです (pengamatan sendiri).",err:"✗ ふりますらしいです → ○ ふるらしいです"},
+{form:"Nomina / na-adj: bentuk dasar + らしい (tanpa だ/な): びょうきらしい; しずからしい.",note:"Tidak memakai だ, な, atau の.",err:"✗ びょうきだらしいです → ○ びょうきらしいです"},
+{form:"Nomina + らしい (sifat): おとこらしい, がくせいらしい.",note:"Dibedakan dari konteks: やまださんらしい (khas Yamada) vs やまださんは びょうきらしい (katanya Yamada sakit).",err:"Perhatikan makna: おとこらしい (jantan) bukan “katanya laki-laki”."}]
+});
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  const rp=(n,a,b)=>{const c=g(n);c.quiz=JSON.parse(JSON.stringify(c.quiz).split(a).join(b));c.patterns=JSON.parse(JSON.stringify(c.patterns).split(a).join(b));};
+  g(7).patterns[2].mean="→ Orang lain melakukan sesuatu untuk saya (pemberi jadi subjek; ada rasa terima kasih)";
+  rp(9,"なきてしまいそうです","ないてしまいそうです"); rp(9,"nakite","naite"); rp(9,"さらを","さらが"); rp(9,"sara wo","sara ga");
+  g(12).quiz.dropdown.forEach(d=>{ if(d.answer==="みたいです") d.options=["みたいです","ようにです","みたいのです"]; });
+  const D=(before,options,answer,tr,why)=>({before,options,answer,after:"。",tr,why});
+  const X={
+  7:[D("ともだちが わたしに にほんごを おしえて",["くれました","あげました","もらいました"],"くれました","Teman mengajari saya bahasa Jepang.","Pemberi = subjek (ともだちが), penerima saya → ～てくれる."),D("かさが なかったので、わたしは ともだちに かさを かして",["もらいました","あげました","くれました"],"もらいました","Karena tidak punya payung, saya dipinjami teman.","Saya yang menerima bantuan; pemberi ditandai に → ～てもらう."),D("せんせい、すみません。この しょるいを みて",["いただけませんか","あげませんか","くれませんか"],"いただけませんか","Maaf Pak/Bu, bisakah memeriksa dokumen ini?","Ke guru/atasan: ～ていただけませんか; ～てくれませんか kurang sopan.")],
+  8:[D("A: パーティーの じゅんびは？ B: もう のみものを かって",["おきました","しまいました","きました"],"おきました","Minumannya sudah saya beli lebih dulu.","Persiapan untuk nanti → ～ておく; しまう = tuntas/menyesal."),D("きっぷは わたしが かっ",["とくよ","ちゃうよ","てくよ"],"とくよ","Tiketnya aku beli duluan, ya.","ておく kasual → とく; ちゃう berasal dari てしまう."),D("しけんの まえに ぶんぽうを ふくしゅうして",["おかなくては いけません","しまわなくては いけません","いかなくては いけません"],"おかなくては いけません","Sebelum ujian harus mengulang tata bahasa dulu.","Keharusan persiapan → ～ておかなくては いけません.")],
+  9:[D("しゅくだいは もう ぜんぶ やって",["しまいました","おきました","いきました"],"しまいました","PR sudah saya selesaikan semuanya.","Selesai tuntas → ～てしまう."),D("あ、つい ケーキを ぜんぶ たべ",["ちゃった","とくよ","じゃった"],"ちゃった","Aduh, terlanjur makan kuenya semua.","Kasual: て→ちゃった (たべて→たべちゃった)."),D("ジュースを のん",["じゃった","ちゃった","どいた"],"じゃった","Terlanjur minum jusnya.","Kata kerja berakhiran で → じゃう (のんで→のんじゃう).")],
+  10:[D("いままで ずっと にほんごを べんきょうして",["きました","いきます","いきました"],"きました","Sampai sekarang saya terus belajar bahasa Jepang.","いままで → berlangsung sampai sekarang → ～てきた."),D("これからも にほんごを べんきょうして",["いきます","きます","きました"],"いきます","Ke depannya pun saya akan terus belajar.","これから → ke depan → ～ていく."),D("ちょっと トイレへ いって",["きます","いきます","おきます"],"きます","Saya ke toilet sebentar (lalu kembali).","Pergi lalu kembali → いって きます.")],
+  11:[D("くもが おおいですね。あめが",["ふりそうです","ふるそうです","ふりますそうです"],"ふりそうです","Mendung, sepertinya akan hujan.","Melihat langit sekarang → stem + そう; ふるそうです = katanya."),D("（ケーキを みて）この ケーキは",["おいしそうです","おいしいそうです","おいしくそうです"],"おいしそうです","Kue ini kelihatannya enak.","Kesan visual → i-adj tanpa い + そう."),D("この しごとは ぜんぜん おもしろく",["なさそうです","ないそうです","いそうです"],"なさそうです","Pekerjaan ini kelihatannya sama sekali tidak menarik.","Negatif i-adj: ～くなさそう (ない→なさそう).")],
+  12:[D("（かおを みて）やまださん、ねつが ある",["ようです","のようです","だようです"],"ようです","Sepertinya Yamada demam.","Kata kerja bentuk biasa + ようです."),D("かのじょは まるで にんぎょう",["のようです","ようです","みたいのです"],"のようです","Dia seperti boneka.","Nomina + の + ようです (perumpamaan)."),D("この へやは しずか",["なようです","のようです","だようです"],"なようです","Ruangan ini sepertinya tenang.","Na-adj + な + ようです.")],
+  13:[D("ニュースに よると、あしたは あめ",["らしいです","だらしいです","のらしいです"],"らしいです","Katanya besok hujan.","Nomina + らしい tanpa だ/の."),D("やまださんは しけんに ごうかく",["したらしいです","しますらしいです","したのらしいです"],"したらしいです","Katanya Yamada lulus ujian.","Kata kerja bentuk biasa + らしい."),D("ひとの はなしでは、あの みせは やすい",["らしいです","だらしいです","いらしいです"],"らしいです","Katanya toko itu murah.","I-adj bentuk biasa + らしい.")]
+  };
+  const BAD={7:"あげてもらいました",8:"おけました",9:"しまいなくて",10:"きていきます",11:"いそうます",12:"ようのです",13:"だらしいです"};
+  for(let n=7;n<=13;n++){const q=g(n).quiz;q.dropdown.push(...X[n]);
+    q.build.forEach(b=>{if(b.kind==="normal"&&b.tiles.length>=2&&!b.answer.includes(BAD[n])){b.tiles=[...b.tiles,BAD[n]];b.prompt+=" (ada 1 kata pengecoh)";}});}
+  COMPARE_GROUPS.push({title:"Rumus Sambungan: そうです / ようです / みたいです / らしいです",intro:"Bandingkan cara menyambung tiap pola menurut kelas kata (contoh dengan ふる, たかい, しずか, あめ).",items:[
+   {pattern:"Kata kerja (ふる)",usage:"伝聞: ふるそうです | 様態: ふりそうです | ようです: ふるようです | みたい: ふるみたいです | らしい: ふるらしいです",jp:"あめが ふるそうです。／ふりそうです。",id:"Katanya akan hujan. / Sepertinya akan hujan (dilihat)."},
+   {pattern:"I-adj (たかい)",usage:"伝聞: たかいそうです | 様態: たかそうです | ようです: たかいようです | みたい: たかいみたいです | らしい: たかいらしいです",jp:"この かばんは たかそうです。",id:"Tas ini kelihatannya mahal."},
+   {pattern:"Na-adj (しずか)",usage:"伝聞: しずかだそうです | 様態: しずかそうです | ようです: しずかなようです | みたい: しずかみたいです | らしい: しずからしいです",jp:"この へやは しずかなようです。",id:"Ruangan ini sepertinya tenang."},
+   {pattern:"Nomina (あめ)",usage:"伝聞: あめだそうです | 様態: (tidak ada) | ようです: あめのようです | みたい: あめみたいです | らしい: あめらしいです",jp:"あしたは あめらしいです。",id:"Katanya besok hujan."}]});
+})();
+/* ===== REVISI TAHAP 3: Bab 14-22 ===== */
+Object.assign(PATTERN_EXTRA,{
+14:[
+{form:"V / i-adj: 普通形 + ので (ふっているので; たかいので; lampau ～たので).",note:"Alasan objektif dan sopan; cocok untuk izin, permohonan, dan penjelasan ke atasan. Tidak dipakai untuk perintah keras atau ajakan.",err:"Di lisan pakai bentuk biasa (ふるので); ～ますので hanya untuk situasi sangat formal."},
+{form:"Nomina / na-adj + な + ので; lampau: ～だったので.",note:"Beda dengan ～ですから: nomina dan na-adj tidak memakai だ sebelum ので.",err:"✗ やすみだので → ○ やすみなので"},
+{form:"Alasan (～ので) + permintaan maaf: ちこくしたので、もうしわけありません.",note:"Urutan lazim: alasan → maaf. Lebih sopan: もうしわけございません.",err:"✗ もうしわけありません、ので → ○ ～ので、もうしわけありません"}],
+15:[
+{form:"V / i-adj: 普通形 + のに (negatif ～ないのに; lampau ～たのに).",note:"Hasil bertentangan dengan harapan, ada nuansa kecewa/heran; beda dengan ～が/けど yang netral.",err:"✗ がんばったのに、もういちど やりましょう (ajakan tidak boleh setelah のに)"},
+{form:"Nomina / na-adj + な + のに; lampau: ～だったのに.",note:"Sama seperti ので.",err:"✗ しずかだのに → ○ しずかなのに"},
+{form:"I-adj + のに (tanpa perubahan); negatif ～くないのに.",note:"Bedakan dengan ～ても (“meskipun”, hipotetis): あめでも いきます vs あめなのに いきます (fakta).",err:"✗ やすいなのに → ○ やすいのに"}],
+16:[
+{form:"V / i-adj: 普通形 + し; na-adj / nomina: 語幹 + だ + し; negatif ～ないし.",note:"Daftar alasan/sifat sekaligus, sering ditutup dengan ～です atau ～から. Berbeda dengan ～て yang hanya menyambung urutan.",err:"✗ しんせつし → ○ しんせつだし"},
+{form:"それに / そのうえ + kalimat baru (menambah info senada).",note:"それに lebih santai; そのうえ lebih formal dan menekankan “bahkan lebih lagi”.",err:"✗ それに untuk akibat → ○ それで"},
+{form:"Satu klausa 普通形 + し, lalu kalimat akibat (sering ～から / ～ましょう).",note:"Tersirat masih ada alasan lain, sehingga lebih lunak daripada ～から.",err:"Jangan memakai ～し bila ingin menegaskan satu-satunya alasan; pakai ～から/～ので."}],
+17:[
+{form:"Kalimat 1。それで、kalimat 2 (akibat).",note:"それで hanya untuk akibat dari kalimat sebelumnya; kalimat 2 berupa fakta, bukan perintah/ajakan/permintaan.",err:"✗ ～。それで、いそぎましょう → ○ だから、いそぎましょう"},
+{form:"それで + どう しましたか / それで? (menanyakan kelanjutan cerita).",note:"Menunjukkan minat mendengarkan.",err:"Jangan tertukar dengan それでは (“baiklah, kalau begitu”) yang mengakhiri atau mengalihkan pembicaraan."},
+{form:"Kalimat 1 (sebab)。それで、kalimat 2 (akibat tak diharapkan).",note:"Cocok untuk menceritakan kejadian di luar rencana.",err:"✗ それに (menambah info) ≠ それで (akibat)"}],
+18:[
+{form:"Kelompok I: -u → -e + ば (かく→かけば, のむ→のめば); negatif ～なければ.",note:"Syarat umum/alami. Bila klausa 1 adalah tindakan kehendak pembicara, klausa akhir tidak boleh berupa kehendak (ajakan/perintah/permintaan).",err:"✗ いけば、いきましょう"},
+{form:"Kelompok II: buang る + れば (たべる→たべれば); する→すれば; くる→くれば.",note:"Negatif: ～なければ.",err:"✗ たべるば → ○ たべれば"},
+{form:"I-adj: い→ければ (やすい→やすければ); negatif ～くなければ; na-adj / nomina: ～なら(ば) atau ～であれば.",note:"いい→よければ (pengecualian).",err:"✗ いいければ → ○ よければ"}],
+19:[
+{form:"Bentuk た + ら: V いったら; i-adj たかかったら; na-adj / nomina しずかだったら, あめだったら; negatif ～なかったら.",note:"Syarat satu kali atau “begitu/setelah X”; klausa akhir bebas (ajakan, perintah, permintaan boleh). Juga untuk pengandaian: もし ～たら.",err:"✗ いくたら → ○ いったら"},
+{form:"～たら どうですか / どうでしょうか.",note:"Saran halus. Ke atasan lebih sopan: ～たら いかがですか.",err:"✗ ～たら どうですか (nada menyuruh bila dipakai kepada atasan)"},
+{form:"V-た + ら、kejadian lampau (～ていた / ～た).",note:"Penemuan tak terduga: klausa akhir bukan tindakan kehendak pembicara.",err:"✗ いえに かえったら、でんわします (itu syarat biasa, bukan penemuan)"}],
+20:[
+{form:"V-kamus / V-ない / i-adj / na-adj + だ / nomina + だ + と.",note:"Petunjuk arah: klausa akhir berupa fakta (ada bank, terlihat stasiun).",err:"✗ まがると、いきましょう"},
+{form:"V-kamus + と, hasil otomatis.",note:"Cara kerja alat; tidak ada kehendak pembicara.",err:"✗ ボタンを おすと、おして ください"},
+{form:"V-kamus + と (hukum alam/rumus). Juga ～と + lampau untuk penemuan: ドアを あけると、ねこが いました.",note:"Klausa akhir tidak boleh kehendak.",err:"✗ ひまだと、てつだって ください → ○ ひまなら / ひまだったら"}],
+21:[
+{form:"Nomina + なら; V 普通形 + なら (かうなら); i-adj: 普通形 + なら.",note:"Memberi saran sesuai topik; klausa akhir bebas.",err:"✗ かうと、あの みせが やすいです → ○ かうなら"},
+{form:"それなら / ～なら sebagai tanggapan.",note:"Menanggapi informasi baru dari lawan bicara, bukan syarat umum.",err:"✗ それたら → ○ それなら"},
+{form:"Nomina / na-adj + なら (tanpa だ).",note:"Untuk nomina dan na-adj ini pilihan utama dibanding ば.",err:"✗ びょうきだなら → ○ びょうきなら"}],
+22:[
+{form:"V-kamus / V-ない / i-adj 普通形 + ばあいは.",note:"Aturan dan prosedur; formal. Bagian setelahnya biasanya instruksi atau ketentuan.",err:"✗ じしんが ある ばあいです (bukan akhir kalimat) → ○ ～ばあいは、～ください"},
+{form:"V-た + ばあいは.",note:"Kondisi yang sudah terjadi; sering dalam kontrak, kebijakan, petunjuk.",err:"✗ なくすばあいは (maksud: sudah hilang) → ○ なくした ばあいは"},
+{form:"Nomina + の + ばあいは; na-adj + な + ばあいは.",note:"Alternatif: ～ばあいには.",err:"✗ あめな ばあいは → ○ あめの ばあいは"}]
+});
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  const ex=(jp,rj,id)=>({jp,rj,id});
+  g(14).patterns[2].examples[1]=ex("ちこくしたので、もうしわけありません。","Chikoku shita node, moushiwake arimasen.","Karena saya terlambat, mohon maaf.");
+  g(15).patterns[1].examples[1]=ex("しずかなのに、ねむれません。","Shizuka na noni, nemuremasen.","Padahal tenang, saya tidak bisa tidur.");
+  g(15).patterns[2].examples.push(ex("わかいのに、とても けいけんが あります。","Wakai noni, totemo keiken ga arimasu.","Padahal masih muda, pengalamannya banyak."));
+  g(15).quiz.build=g(15).quiz.build.map(b=>JSON.stringify(b).includes("いがいなのに")?{prompt:"Susun: \"Padahal senggang, tidak mau membantu.\"",tiles:["ひまなのに","てつだって くれません"],answer:["ひまなのに","てつだって くれません"],tr:"Hima na noni, tetsudatte kuremasen.",kind:"normal"}:b);
+  g(17).patterns[0].examples[1]=ex("でんしゃが おくれました。それで、かいぎに まにあいませんでした。","Densha ga okuremashita. Sore de, kaigi ni maniaimasen deshita.","Keretanya terlambat. Makanya saya tidak sempat ke rapat.");
+  g(17).quiz.dropdown=g(17).quiz.dropdown.map(d=>d.before==="けんかしました。"?{before:"ねぼうしました。",options:["それで","それに","そのうえ"],answer:"それで",after:"かいしゃに おくれました。",tr:"Saya bangun kesiangan. Makanya terlambat ke kantor."}:d);
+  g(17).quiz.build=g(17).quiz.build.map(b=>{const s=JSON.stringify(b);if(!s.includes("なかなおり"))return b;
+    return b.kind==="jp-id"?{prompt:"ねぼうしました。それで、かいしゃに おくれました。",tiles:["Saya bangun kesiangan","makanya","terlambat ke kantor"],answer:["Saya bangun kesiangan","makanya","terlambat ke kantor"],tr:"Nebou shimashita. Sore de, kaisha ni okuremashita.",kind:"jp-id"}
+    :{prompt:"Susun: \"Saya bangun kesiangan. Makanya saya terlambat ke kantor.\"",tiles:["ねぼうしました。","それで、かいしゃに おくれました"],answer:["ねぼうしました。","それで、かいしゃに おくれました"],tr:"Nebou shimashita. Sore de, kaisha ni okuremashita.",kind:"normal"};});
+  // Bab 18: contoh dipindah ke kelompok yang benar
+  const p=g(18).patterns, a=p[0].examples[1], b=p[2].examples[1];
+  p[0].examples[1]=b; p[2].examples[1]=a;
+  p[2].examples.push(ex("せまくなければ、かりたいです。","Semaku nakereba, karitai desu.","Kalau tidak sempit, saya ingin menyewanya."));
+  g(18).explanation.push("Batasan: jika klausa pertama adalah tindakan kehendak pembicara, klausa akhir tidak boleh berisi kehendak (ajakan/perintah/permintaan): ✗ いけば、いきましょう. Bandingkan dengan ～たら (Bab 19) yang tidak punya batasan ini.");
+  const D=(before,options,answer,after,tr,why)=>({before,options,answer,after,tr,why});
+  const X={
+  14:[D("きょうは にちようび",["なので","のに","だので"],"なので","、かいしゃは やすみです。","Karena hari ini Minggu, kantor libur.","Nomina + なので; のに berarti “padahal” (tidak cocok)."),D("あたまが いたい",["ので","なので","だので"],"ので","、かえっても いいですか。","Karena kepala sakit, bolehkah saya pulang?","I-adj + ので langsung, tanpa な."),D("すみません、でんしゃが おくれた",["ので","のに","けど"],"ので","、ちこくしました。","Maaf, karena kereta terlambat, saya terlambat.","Alasan sopan → ので; のに = padahal.")],
+  15:[D("べんきょうした",["のに","ので","から"],"のに","、しけんに おちました。","Padahal sudah belajar, saya gagal ujian.","Hasil berlawanan dengan harapan → のに."),D("しずか",["なのに","だのに","のに"],"なのに","、ねむれません。","Padahal tenang, saya tidak bisa tidur.","Na-adj + なのに."),D("かぜを ひいた",["ので","のに","ても"],"ので","、きょうは やすみます。","Karena masuk angin, hari ini saya libur.","Akibat wajar → ので; のに = “padahal” (tidak cocok).")],
+  16:[D("この へやは ひろい",["し","だし","のし"],"し","、あかるいです。","Ruangan ini luas dan terang.","I-adj 普通形 + し."),D("この まちは しずか",["だし","し","なし"],"だし","、あんぜんです。","Kota ini tenang dan aman.","Na-adj tetap memakai だ sebelum し."),D("この みせは やすいです。",["それに","それで","それなら"],"それに","、おいしいです。","Toko ini murah. Selain itu, enak.","Menambah info senada → それに; それで = akibat.")],
+  17:[D("かぎを なくしました。",["それで","それに","そのうえ"],"それで","うちに はいれませんでした。","Saya kehilangan kunci. Makanya tidak bisa masuk rumah.","Akibat dari kejadian sebelumnya → それで."),D("A: きのう こうつうじこに あいました。 B: ええ！",["それで、どうしましたか","それでは、さようなら","それなら、どうしましたか"],"それで、どうしましたか","？","Wah! Lalu bagaimana?","それで + どう = menanyakan kelanjutan cerita; それでは = baiklah (menutup)."),D("たくさん ざんぎょうしました。",["それで","それに","それなら"],"それで","つかれました。","Saya lembur banyak. Makanya lelah.","Akibat → それで.")],
+  18:[D("ボタンを",["おせば","おすれば","おしれば"],"おせば","、でんきが つきます。","Kalau tombol ditekan, lampunya menyala.","Kelompok I: おす→おせば."),D("あした てんきが",["よければ","いければ","よいければ"],"よければ","、でかけましょう。","Kalau cuaca besok bagus, ayo pergi.","いい→よければ (pengecualian); klausa 1 berupa keadaan sehingga ajakan boleh."),D("もっと やすく",["なければ","ないば","なれば"],"なければ","、かいません。","Kalau tidak lebih murah, saya tidak beli.","I-adj negatif: ～くなければ.")],
+  19:[D("えきに",["ついたら","つくたら","つけば"],"ついたら","、でんわして ください。","Kalau sudah sampai stasiun, tolong telepon.","た形 + ら; klausa akhir permintaan boleh."),D("ドアを あけ",["たら","ても","ながら"],"たら","、ねこが いました。","Begitu pintu dibuka, ada kucing.","Penemuan tak terduga (klausa akhir lampau) → ～たら."),D("もし おかねが あっ",["たら","ると","のに"],"たら","、せかいりょこうを したいです。","Seandainya punya uang, saya ingin keliling dunia.","Pengandaian + keinginan pembicara → ～たら.")],
+  20:[D("はるに なる",["と","のに","から"],"と","、さくらが さきます。","Kalau musim semi tiba, sakura mekar.","Hukum alam → ～と."),D("ひまだ",["ったら","と","なので"],"ったら","、てつだって ください。","Kalau senggang, tolong bantu.","Klausa akhir permintaan → tidak boleh ～と; pakai ～たら."),D("みぎに まがる",["と","のに","けれど"],"と","、ぎんこうが あります。","Kalau belok kanan, ada bank.","Petunjuk arah → ～と + fakta.")],
+  21:[D("A: らいしゅう にほんへ いきます。 B: にほんへ いく",["なら","と","ば"],"なら","、この ほんが べんりですよ。","Kalau Anda mau ke Jepang, buku ini berguna.","Menanggapi informasi dari lawan bicara → ～なら."),D("ひま",["なら","だなら","のなら"],"なら","、いっしょに いきませんか。","Kalau senggang, mau pergi bersama?","Nomina/na-adj + なら tanpa だ."),D("A: ぎんこうは どこですか。 B: ぎんこう",["なら","のに","から"],"なら","、あの かどを まがった ところです。","Kalau soal bank, ada di tikungan sana.","Topik dari lawan bicara → nomina + なら.")],
+  22:[D("じしんが おきた",["ばあいは","ときが","ならは"],"ばあいは","、ドアを あけて ください。","Jika terjadi gempa, tolong buka pintu.","Aturan/prosedur formal → ばあいは."),D("ひつような しょるいが",["ない","なの","な"],"ない","ばあいは、ここに れんらくして ください。","Jika tidak ada dokumen yang diperlukan, hubungi sini.","V/i-adj 普通形 + ばあいは (negatif ない)."),D("あめ",["の","な","だ"],"の","ばあいは、しあいは ちゅうしです。","Jika hujan, pertandingan dibatalkan.","Nomina + の + ばあいは.")]
+  };
+  const BAD={14:"のでです",15:"だのに",16:"のし",17:"それに、ちこくしました",18:"なるば",19:"つくたら",20:"おすれば",21:"だなら",22:"なばあいは"};
+  for(let n=14;n<=22;n++){const q=g(n).quiz;q.dropdown.push(...X[n]);
+    q.build.forEach(b=>{if(b.kind==="normal"&&b.tiles.length>=2&&!b.answer.includes(BAD[n])){b.tiles=[...b.tiles,BAD[n]];b.prompt+=" (ada 1 kata pengecoh)";}});}
+  COMPARE_GROUPS.push({title:"Tabel Bersyarat: ば / たら / と / なら / ばあいは",intro:"Bandingkan rumus, batasan kalimat akhir, dan fungsi tiap pola (Bab 18–22).",items:[
+   {pattern:"～ば",usage:"Rumus: V -u→-e+ば; i-adj い→ければ; nomina/na-adj なら(ば). Batasan: bila klausa 1 tindakan kehendak, klausa akhir tidak boleh kehendak. Fungsi: syarat umum/alami.",jp:"はるに なれば、さくらが さきます。",id:"Kalau musim semi tiba, sakura mekar."},
+   {pattern:"～たら",usage:"Rumus: bentuk た + ら (nomina/na: だったら). Batasan: bebas (ajakan, perintah, permintaan boleh). Fungsi: syarat satu kali, “begitu/setelah”, penemuan, pengandaian.",jp:"えきに ついたら、でんわして ください。",id:"Kalau sudah sampai stasiun, tolong telepon."},
+   {pattern:"～と",usage:"Rumus: bentuk kamus/ない + と (nomina/na: だと). Batasan: klausa akhir tidak boleh kehendak, ajakan, perintah, atau permintaan. Fungsi: akibat otomatis (petunjuk jalan, mesin, hukum alam).",jp:"みぎに まがると、ぎんこうが あります。",id:"Kalau belok kanan, ada bank."},
+   {pattern:"～なら",usage:"Rumus: 普通形 + なら (nomina/na-adj tanpa だ). Batasan: klausa akhir bebas. Fungsi: menanggapi topik/info dari lawan bicara, memberi saran.",jp:"にほんへ いくなら、この ほんが べんりですよ。",id:"Kalau Anda mau ke Jepang, buku ini berguna."},
+   {pattern:"～ばあいは",usage:"Rumus: V/i-adj 普通形 + ばあいは; nomina + の; na-adj + な. Batasan: biasanya klausa akhir berupa instruksi/prosedur. Fungsi: aturan, pengumuman, prosedur formal.",jp:"じしんの ばあいは、エレベーターを つかわないで ください。",id:"Jika terjadi gempa, jangan gunakan lift."}]});
+  COMPARE_GROUPS.push({title:"～し / それに / それで / だから",intro:"Menambah info atau menyatakan akibat; perhatikan batasan kalimat akhir.",items:[
+   {pattern:"～し",usage:"Daftar alasan/sifat dalam satu kalimat; 普通形 + し (na-adj/nomina + だ + し).",jp:"やすいし、ひろいし、べんりです。",id:"Murah, luas, dan praktis."},
+   {pattern:"それに",usage:"Kalimat baru untuk menambah info senada.",jp:"この みせは やすいです。それに、しんせつです。",id:"Toko ini murah. Selain itu, ramah."},
+   {pattern:"それで",usage:"Akibat dari kalimat sebelumnya; kalimat akhir fakta, bukan perintah/ajakan.",jp:"でんしゃが おくれました。それで、ちこくしました。",id:"Keretanya terlambat. Makanya saya terlambat."},
+   {pattern:"だから",usage:"Kesimpulan pembicara; kalimat akhir boleh ajakan/perintah.",jp:"あぶないです。だから、ちかづかないで ください。",id:"Berbahaya. Makanya jangan mendekat."}]});
+})();
+/* ===== REVISI TAHAP 4: Bab 23-30 ===== */
+Object.assign(PATTERN_EXTRA,{
+23:[
+{form:"Kelompok I: -u → -e (いく→いけ, とまる→とまれ, かく→かけ).",note:"Terdengar kasar; dipakai dalam situasi darurat, olahraga, rambu, atau antar laki-laki akrab. Penting untuk dipahami saat mendengar/membaca; jangan dipakai kepada atasan, tamu, atau orang yang baru dikenal.",err:"✗ せんせい、はやく いけ！ → ○ はやく いって ください"},
+{form:"Kelompok II: る→ろ (みる→みろ); する→しろ; くる→こい.",note:"Alternatif sopan: ～て ください; lebih lembut: ～なさい (orang tua kepada anak).",err:"✗ くろ → ○ こい"},
+{form:"V-kamus + な (larangan kasar, semua kelompok).",note:"Beda dengan ～ないで ください (sopan). Sering muncul di rambu dan peringatan.",err:"✗ しんぱいしないな → ○ しんぱいするな"}],
+24:[
+{form:"V-kamus / V-ない + つもりです; lampau: ～つもりでした (tadinya berniat).",note:"Niat pribadi yang masih bisa berubah. Negatif: ～ない つもりです, atau ～つもりは ありません (penolakan tegas).",err:"✗ りゅうがくする つもりでは ありません → ○ つもりは ありません"},
+{form:"V-kamus + よていです; nomina + の + よてい (かいぎの よてい).",note:"Jadwal tetap yang melibatkan pihak lain; bisa dipakai untuk orang lain.",err:"✗ ひとりで ねたい よていです → ○ ねたい つもりです"},
+{form:"Pasangan: ～つもりですが、よていは ～.",note:"Urutan lazim: niat dulu, jadwal menyusul.",err:"✗ よていですが、まだ きめて いません (saling bertentangan)"}],
+25:[
+{form:"V / i-adj: 普通形; na-adj: ＋な; nomina: ＋の + はずです.",note:"Keyakinan berdasarkan alasan logis; tidak untuk niat atau keinginan pembicara sendiri.",err:"✗ わたしは あした いく はずです (niat) → ○ いく つもりです"},
+{form:"～はずが ありません / ～はずは ありません (nomina: ～の はずが ありません).",note:"Penolakan kuat: “mustahil”. Bedakan ～ない はずです (seharusnya tidak) dari ～はずが ありません (mustahil).",err:"✗ はんにんだ はずが ありません → ○ はんにんの はずが ありません"},
+{form:"V-kamus / V-ta + はずでした.",note:"Seharusnya terjadi, nyatanya tidak; biasanya diikuti ～が / ～のに.",err:"✗ はずでした tanpa kontras → alami: はずでしたが、～"}],
+26:[
+{form:"V / i-adj: 普通形 + かもしれません; negatif ～ないかもしれません; lampau ～たかもしれません.",note:"Kemungkinan dengan keyakinan rendah; kasual: ～かも.",err:"✗ ふりますかもしれません → ○ ふるかもしれません"},
+{form:"Nomina / na-adj + かもしれません (tanpa だ/な/の); lampau ～だったかもしれません.",note:"Tidak memakai だ, な, atau の.",err:"✗ うそだかもしれません → ○ うそかもしれません"},
+{form:"かもしれません < でしょう < はずです (tingkat keyakinan).",note:"はず: alasan logis; でしょう: dugaan umum; かもしれません: mungkin saja.",err:"Jangan memakai かもしれません untuk hal yang pembicara ketahui pasti."}],
+27:[
+{form:"V-stem + すぎます (たべすぎる); negatif ～なさすぎる; lampau ～すぎました.",note:"Berlebihan, biasanya bernuansa negatif. すぎる berkonjugasi seperti kata kerja kelompok II (すぎない, すぎた).",err:"✗ たべるすぎます → ○ たべすぎます"},
+{form:"I-adj: buang い + すぎます (からい→からすぎ); na-adj: tanpa だ (しずか→しずかすぎ); pengecualian いい→よすぎる, ない→なさすぎる.",note:"Contoh: たかすぎる, おおきすぎる, しずかすぎる.",err:"✗ いすぎます → ○ よすぎます"},
+{form:"V-stem + やすい / にくい (berkonjugasi seperti i-adj: やすかった, にくくない).",note:"やすい juga bermakna “cenderung” (こわれやすい). Objek sering ditandai が: この ペンは じが かきやすい. Padanan: ～づらい (sulit karena tidak enak).",err:"✗ たべるやすい → ○ たべやすい"}],
+28:[
+{form:"V-stem + はじめます (ふりはじめる).",note:"Titik awal aktivitas; berbeda dengan ～ています (sedang berlangsung).",err:"✗ ふるはじめました → ○ ふりはじめました"},
+{form:"V-stem + つづけます; ～つづけて います.",note:"Aktivitas terus-menerus; sering dengan keterangan durasi.",err:"✗ はたらいて つづけて います → ○ はたらきつづけて います"},
+{form:"V-stem + おわります.",note:"Hanya untuk kata kerja yang punya titik selesai. おわる berkonjugasi Kelompok I.",err:"Gunakan stem langsung (よみおわる), bukan bentuk て (✗ よんで おわる)."}],
+29:[
+{form:"お + V-stem + に なる (かえる→おかえりに なる); ご + nomina kanji + に なる (ごりように なる).",note:"Untuk kata kerja tanpa bentuk khusus. Kata kerja satu suku kata (みる, いる, きる, ねる) umumnya tidak memakai pola ini.",err:"✗ おみに なる → ○ ごらんに なる"},
+{form:"いく/くる/いる→いらっしゃる; たべる/のむ→めしあがる; いう→おっしゃる; する→なさる; みる→ごらんに なる; しっている→ごぞんじ; くれる→くださる.",note:"Bentuk ます khusus: いらっしゃいます, なさいます, おっしゃいます, くださいます (bukan ～ります). Permintaan: お + stem + ください (おまちください).",err:"✗ いらっしゃります → ○ いらっしゃいます"},
+{form:"Padanan lengkap: lihat Perbandingan Pola “Tabel 尊敬語 vs 謙譲語”.",note:"Sonkeigo tidak dipakai untuk tindakan diri sendiri maupun pihak dalam (keluarga, rekan sekantor) kepada orang luar.",err:"✗ わたしは めしあがります → ○ いただきます"}],
+30:[
+{form:"いく/くる→まいる; いう→もうす; する→いたす; きく/たずねる/ほうもん→うかがう; たべる/のむ/もらう→いただく; みる→はいけんする; しっている→ぞんじている; いる→おる; あう→おめに かかる.",note:"Merendahkan diri sendiri. うかがう dipakai untuk bertanya atau berkunjung ke tempat orang yang dihormati.",err:"✗ せんせいが まいりました → ○ せんせいが いらっしゃいました"},
+{form:"お + V-stem + する (おもちする); ご + nomina kanji + する (ごせつめいする).",note:"Kata kerja Jepang asli memakai お; nomina kanji memakai ご. Pengecualian umum: おでんわ, おれんらく. Tidak untuk kata kerja satu suku kata, dan hanya jika tindakan ditujukan kepada orang yang dihormati.",err:"✗ おせつめいします → ○ ごせつめいします"},
+{form:"Sonkeigo untuk orang lain + kenjougo untuk diri sendiri dalam satu percakapan.",note:"Pihak dalam (keluarga, rekan sekantor) kepada orang luar diperlakukan seperti diri sendiri.",err:"✗ (kepada tamu) ぶちょうが いらっしゃいます → ○ ぶちょうは おります"}]
+});
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  const ex=(jp,rj,id)=>({jp,rj,id});
+  g(25).explanation=g(25).explanation.map(t=>t.includes("Kata benda dan kata sifat-na butuh")?"Kata sifat-na memakai な (じょうずな はず), nomina memakai の (がくせいの はず), sedangkan kata kerja dan kata sifat-i memakai bentuk biasa langsung.":t);
+  g(28).explanation=g(28).explanation.map(t=>t.includes("kata kerja kelompok II biasa")?"Hasil gabungan dikonjugasikan mengikuti kata kerja akhirnya: はじめる/つづける termasuk Kelompok II (ふりはじめました, よみつづけて います), sedangkan おわる termasuk Kelompok I (よみおわりました, よみおわって います).":t);
+  g(24).quiz.build=g(24).quiz.build.map(b=>JSON.stringify(b).includes("そつぎょうする ことです")?{prompt:"Susun: \"Minggu depan jadwalnya pergi ke Korea.\"",tiles:["らいしゅう","かんこくへ","いく よていです"],answer:["らいしゅう","かんこくへ","いく よていです"],tr:"Raishuu Kankoku e iku yotei desu.",kind:"normal"}:b);
+  g(28).quiz.build=g(28).quiz.build.map(b=>b.kind==="normal"&&b.answer.join("").includes("じゅぎょうは9じに")||b.answer.join(" ").includes("じゅぎょうは 9じに")?{prompt:"Susun: \"Dia mulai makan nasi.\"",tiles:["かれは","ごはんを","たべはじめました"],answer:["かれは","ごはんを","たべはじめました"],tr:"Kare wa gohan wo tabehajimemashita.",kind:"normal"}:b);
+  g(29).patterns[2].examples=[ex("いきます・きます・います → いらっしゃいます","Ikimasu / kimasu / imasu → irasshaimasu","Pergi / datang / ada (orang yang dihormati)"),ex("たべます・のみます → めしあがります","Tabemasu / nomimasu → meshiagarimasu","Makan / minum"),ex("いいます → おっしゃいます; します → なさいます","Iimasu → osshaimasu; shimasu → nasaimasu","Berkata; melakukan"),ex("みます → ごらんに なります; しって います → ごぞんじです","Mimasu → goran ni narimasu; shitte imasu → gozonji desu","Melihat; mengetahui")];
+  const D=(before,options,answer,after,tr,why)=>({before,options,answer,after,tr,why});
+  const X={
+  23:[D("あぶない！ はやく にげ",["ろ","れ","る"],"ろ","！","Bahaya! Cepat kabur!","Kelompok II: る→ろ (にげる→にげろ)."),D("ここで たばこを すう",["な","ろ","ない"],"な","！","Jangan merokok di sini!","Larangan kasar: V-kamus + な."),D("せんせい、すみません。この もんだいを おしえて",["ください","くれ","やる"],"ください","。","Maaf Bu/Pak, tolong ajari soal ini.","Kepada guru pakai ～て ください; ～て くれ itu kasar.")],
+  24:[D("まだ ひにちは きまって いませんが、らいねん けっこんする",["つもりです","よていです","はずです"],"つもりです","。","Tanggalnya belum ditentukan, tapi tahun depan saya berniat menikah.","Belum pasti/niat pribadi → つもり."),D("かいぎは あした 10じに はじまる",["よていです","つもりです","かもしれません"],"よていです","。","Rapatnya dijadwalkan mulai besok jam 10.","Jadwal yang ditetapkan → よてい."),D("ぜったいに たばこは やめる",["つもりは ありません","よていは ありません","つもりでは ありません"],"つもりは ありません","。","Saya sama sekali tidak berniat berhenti merokok.","Penyangkalan tegas niat: ～つもりは ありません.")],
+  25:[D("かれは まいにち れんしゅうして いるから、じょうず",["な はずです","の はずです","だ はずです"],"な はずです","。","Karena latihan tiap hari, seharusnya dia mahir.","Na-adj + な + はず."),D("かれは がくせい",["の はずです","な はずです","だ はずです"],"の はずです","。","Dia seharusnya mahasiswa.","Nomina + の + はず."),D("あの ひとが うそを つく",["はずが ありません","はずです","かもしれません"],"はずが ありません","。","Tidak mungkin dia berbohong.","Penolakan kuat → ～はずが ありません.")],
+  26:[D("けさ ともだちから メールが こない。びょうき",["かもしれません","はずです","つもりです"],"かもしれません","。","Pagi ini tidak ada email dari teman. Mungkin sakit.","Dugaan tanpa dasar kuat → かもしれません."),D("かれは まいにち れんしゅうして いるから、ごうかくする",["はずです","かもしれません","つもりです"],"はずです","。","Karena berlatih tiap hari, seharusnya dia lulus.","Ada alasan logis → はず; かもしれません terlalu lemah."),D("あしたは あめ",["かもしれません","だかもしれません","なかもしれません"],"かもしれません","。","Besok mungkin hujan.","Nomina tanpa だ/な/の.")],
+  27:[D("この ラーメンは しおが おおいです。しょっぱ",["すぎます","いすぎます","くすぎます"],"すぎます","。","Ramen ini terlalu asin.","I-adj: buang い + すぎる."),D("この ペンは ほそくて、かき",["やすいです","すぎます","はじめます"],"やすいです","。","Pulpen ini tipis dan mudah dipakai menulis.","Stem + やすい = mudah."),D("この かんじは かたちが にて いて、おぼえ",["にくいです","すぎます","やすいです"],"にくいです","。","Kanji ini bentuknya mirip, sulit dihafal.","Stem + にくい = sulit.")],
+  28:[D("（さっきまで はれて いましたが）あめが ふり",["はじめました","つづけました","おわりました"],"はじめました","。","Hujan mulai turun.","Stem + はじめる = mulai."),D("（3じかん まえから）あめが ふり",["つづけて います","はじめて います","おわって います"],"つづけて います","。","Hujan terus turun sejak 3 jam lalu.","Berlangsung terus-menerus → ～つづける."),D("ほんを さいごまで よみ",["おわりました","はじめました","つづけました"],"おわりました","。","Saya sudah selesai membaca buku sampai akhir.","Selesai → ～おわる.")],
+  29:[D("しゃちょうは もう",["いらっしゃいました","まいりました","いきました"],"いらっしゃいました","か。","Apakah Direktur sudah datang?","Tindakan orang yang dihormati → いらっしゃる; まいる = kenjougo."),D("せんせいは にほんごの ほんを",["おかきに なりました","おかきします","かきいたしました"],"おかきに なりました","。","Guru menulis buku bahasa Jepang.","お + stem + になる = sonkeigo; お + stem + する = kenjougo."),D("A: おちゃを",["めしあがりますか","いただきますか","のみますか"],"めしあがりますか","。","Silakan, apakah Anda mau minum teh?","Kepada tamu → めしあがる; いただく = kenjougo (diri sendiri).")],
+  30:[D("A: おなまえは？ B: タナカと",["もうします","おっしゃいます","いいます"],"もうします","。","Nama saya Tanaka.","Memperkenalkan diri → もうす; おっしゃる = sonkeigo."),D("あした 3じに おきゃくさまの ところへ",["うかがいます","いらっしゃいます","いきます"],"うかがいます","。","Besok jam 3 saya akan berkunjung ke tempat tamu.","Berkunjung ke orang yang dihormati → うかがう."),D("（おきゃくさまに）しゃちょうの たなかは ただいま",["おりません","いらっしゃいません","いません"],"おりません","。","Direktur kami, Tanaka, sedang tidak ada.","Pihak dalam kepada orang luar → merendah (おる).")]
+  };
+  const BAD={23:"とまろ",24:"つもりでは ありません",25:"だはずです",26:"だかもしれません",27:"るすぎます",28:"るはじめました",29:"いらっしゃります",30:"おっしゃいます"};
+  for(let n=23;n<=30;n++){const q=g(n).quiz;q.dropdown.push(...X[n]);
+    q.build.forEach(b=>{if(b.kind==="normal"&&b.tiles.length>=2&&!b.answer.includes(BAD[n])){b.tiles=[...b.tiles,BAD[n]];b.prompt+=" (ada 1 kata pengecoh)";}});}
+  COMPARE_GROUPS.push({title:"Tabel 尊敬語 vs 謙譲語",intro:"Sonkeigo meninggikan orang lain; kenjougo merendahkan diri sendiri.",items:[
+   {pattern:"いきます / きます",usage:"尊敬語: いらっしゃいます | 謙譲語: まいります (berkunjung ke orang yang dihormati: うかがいます)",jp:"しゃちょうが いらっしゃいました。／わたしが まいります。",id:"Direktur sudah datang. / Saya yang akan datang."},
+   {pattern:"います",usage:"尊敬語: いらっしゃいます | 謙譲語: おります",jp:"せんせいは いらっしゃいます。／わたしは ここに おります。",id:"Guru ada. / Saya ada di sini."},
+   {pattern:"いいます",usage:"尊敬語: おっしゃいます | 謙譲語: もうします",jp:"せんせいが おっしゃいました。／ミラーと もうします。",id:"Guru berkata. / Nama saya Miller."},
+   {pattern:"たべます / のみます",usage:"尊敬語: めしあがります | 謙譲語: いただきます",jp:"どうぞ めしあがって ください。／いただきます。",id:"Silakan dimakan. / Saya makan."},
+   {pattern:"します",usage:"尊敬語: なさいます | 謙譲語: いたします",jp:"しゃちょうが なさいます。／わたしが いたします。",id:"Direktur yang melakukan. / Saya yang melakukan."},
+   {pattern:"みます",usage:"尊敬語: ごらんに なります | 謙譲語: はいけんします",jp:"これを ごらんに なって ください。／しりょうを はいけんします。",id:"Silakan lihat ini. / Saya melihat materi ini."},
+   {pattern:"しって います",usage:"尊敬語: ごぞんじです | 謙譲語: ぞんじて います",jp:"ごぞんじですか。／ぞんじて います。",id:"Apakah Anda tahu? / Saya tahu."},
+   {pattern:"ききます / あいます",usage:"謙譲語: うかがいます / おめに かかります (尊敬語 pakai お～に なる: おききに なる)",jp:"あした うかがいます。",id:"Besok saya akan berkunjung/bertanya."}]});
+})();
+/* ===== REVISI TAHAP 4b: contoh tambahan ===== */
+(function(){
+  const g=n=>CHAPTERS.find(c=>c.id===n);
+  const ex=(jp,rj,id)=>({jp,rj,id});
+  g(24).patterns[2].examples.push(ex("らいねん りゅうがくする つもりですが、よていは まだ きまって いません。","Rainen ryuugaku suru tsumori desu ga, yotei wa mada kimatte imasen.","Saya berniat kuliah di luar negeri tahun depan, tapi jadwalnya belum ditentukan."));
+  g(25).patterns[2].examples.push(ex("かいぎは 10じに おわる はずでしたが、まだ つづいて います。","Kaigi wa juuji ni owaru hazu deshita ga, mada tsuzuite imasu.","Rapat seharusnya selesai jam 10, tapi masih berlanjut."));
+  g(26).patterns[2].examples.push(ex("ちこくするかもしれません。でも、バスで いけば まにあう はずです。","Chikoku suru kamoshiremasen. Demo, basu de ikeba maniau hazu desu.","Saya mungkin terlambat. Tapi kalau naik bus, seharusnya sempat."));
+  g(30).patterns[2].examples.push(ex("せんせいは いま けんきゅうしつに いらっしゃいます。わたしが ごあんないします。","Sensei wa ima kenkyuushitsu ni irasshaimasu. Watashi ga go-annai shimasu.","Guru sedang di ruang riset. Saya yang akan mengantar Anda."));
+})();
 </script>
 </body>
 </html>
